@@ -1,6 +1,8 @@
-# Datos originales: no se suben (pueden ser confidenciales)
+# Datos originales: no se suben (pueden ser confidenciales: videos, registros de campo)
 data/raw/*
 !data/raw/.gitkeep
+*.mp4
+*.mov
 
 # Secretos
 .env
@@ -8,9 +10,42 @@ data/raw/*
 *.key
 *.pem
 
+# LaTeX: archivos auxiliares de compilación
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+missfont.log
+# El PDF se genera; la versión entregada se guarda en docs/entregas/
+paper/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# R (por si alguien lo usa)
+.Rhistory
+.RData
+.Rproj.user/
+
 # Sistema operativo y editores
 .DS_Store
 Thumbs.db
 desktop.ini
 *.swp
 *~
+~$*

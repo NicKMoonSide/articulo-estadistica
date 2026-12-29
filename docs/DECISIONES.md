@@ -26,11 +26,11 @@ Decisiones metodológicas y de diseño del proyecto. Cada entrada la propone un 
 - **Decisión y motivo:** Git y GitHub con `AGENTS.md`, GitHub Flow y Conventional Commits. Ningún agente expone un servidor, todos pueden leer y escribir en GitHub y queda historial auditable. Detalle en `docs/PROTOCOLO.md`.
 - **Issue/PR:** commit inicial.
 
-### D-002 — Herramientas del proyecto (pendiente)
+### D-002 — Herramientas del proyecto
 - **Fecha:** 2026-12-28
 - **Propone:** kiro-cli | **Confirma:** humano
-- **Estado:** propuesta
-- **Contexto:** falta fijar lenguaje de análisis, formato del documento y normas de citación.
-- **Alternativas:** R o Python; LaTeX o Quarto; APA 7 o IEEE.
-- **Decisión y motivo:** propuesta Python + Quarto + APA 7. Quarto ejecuta el código y compila el PDF desde un solo archivo; APA 7 es la norma habitual del autor.
-- **Issue/PR:** por crear.
+- **Estado:** aceptada (reemplaza la propuesta inicial de Python + Quarto + APA 7)
+- **Contexto:** el docente entregó un kit IEEE (`IEEEtran.cls`) y el avance del 50 % ya está escrito en LaTeX con citas IEEE y un script de Python.
+- **Alternativas:** Quarto + APA 7 (propuesta inicial, antes de conocer el kit); R.
+- **Decisión y motivo:** LaTeX con `IEEEtran`, citas IEEE (BibTeX) y Python (pandas, SciPy, matplotlib). Lo impone la plantilla del docente y continúa el trabajo ya hecho.
+- **Issue/PR:** commit "Estructura inicial del proyecto".
