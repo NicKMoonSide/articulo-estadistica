@@ -1,0 +1,7 @@
+# Finales de línea LF en el repositorio, para que agentes en Windows y Linux no generen diferencias falsas
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.parquet binary

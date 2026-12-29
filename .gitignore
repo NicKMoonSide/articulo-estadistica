@@ -1,0 +1,16 @@
+# Datos originales: no se suben (pueden ser confidenciales)
+data/raw/*
+!data/raw/.gitkeep
+
+# Secretos
+.env
+.env.*
+*.key
+*.pem
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
