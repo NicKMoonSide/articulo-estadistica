@@ -282,7 +282,9 @@ Una vez completado el levantamiento de las tres muestras ($M_1, M_2, M_3$), los 
     \item El diseño experimental multi-escenario (13h00, 16h00 y simulador digital) permitirá verificar no solo el sesgo estático del firmware, sino también la posible dependencia temporal del algoritmo respecto al horario de operación y la diferencia de comportamiento entre hardware comercial y software recreativo.
 \end{enumerate}
 
-\IfFileExists{IEEEtran.bst}{\bibliographystyle{IEEEtran}}{\bibliographystyle{ieeetr}}
+% IEEEtran.bst es obligatorio (paquete ieeetran de MiKTeX/TeX Live; Overleaf lo trae).
+% El \IfFileExists anterior siempre fallaba porque busca en la ruta de LaTeX, no en la de BibTeX.
+\bibliographystyle{IEEEtran}
 \bibliography{Cite_IEEE}
 
 \end{document}

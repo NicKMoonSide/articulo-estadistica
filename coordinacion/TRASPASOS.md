@@ -24,4 +24,10 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Hecho:** se subió el material canónico del avance 50 % (`paper/`, `analysis/`, `data/`, `docs/contexto/`, `docs/entregas/avance-50.pdf`), README, `requirements.txt` y `.gitignore` de LaTeX y Python. Diagnóstico con rúbrica (62/100) e incongruencias en `docs/estatus-mitad.md`. Etiquetas del protocolo creadas en GitHub.
 - **Pendiente:** ver `coordinacion/TABLERO.md`. Abrir issues por cada incongruencia I-01 a I-14.
 - **Decisiones:** D-002 (LaTeX IEEEtran + IEEE + Python).
-- **Avisos:** el único cambio en el script es la ruta del CSV. `paper/Main.tex` es la versión ampliada por Antigravity (carpeta interior del kit), no la original de Gemini. En esta PC no hay LaTeX ni SciPy instalados. La pregunta de investigación ya está definida (ver README).
+- **Avisos:** el único cambio en el script es la ruta del CSV. `paper/Main.tex` es la versión ampliada por Antigravity (carpeta interior del kit), no la original de Gemini. La pregunta de investigación ya está definida (ver README).
+
+### 2026-12-28 — kiro-cli — (sin issue, entorno de trabajo)
+- **Hecho:** instalados `.venv` con `requirements.txt`, MiKTeX 25.12 (con `ieeetran`, `subfigure`, `cite`, `algorithms`) y LaTeX Workshop. Añadido `.vscode/` con la receta pdflatex → bibtex → pdflatex ×2. En `paper/Main.tex`, `\bibliographystyle{IEEEtran}` queda fijo: el `\IfFileExists` siempre caía en `ieeetr`. El PDF compila en 6 páginas sin errores ni desbordes y `Main.blg` usa `IEEEtran.bst`. Se aclaró que la estructura es IEEE (no IMRyD) en `docs/estatus-mitad.md`.
+- **Pendiente:** issues I-01 a I-14 en GitHub.
+- **Decisiones:** D-003 (estructura IEEE con IV Resultados y discusión y V Conclusiones).
+- **Avisos:** `kiro-web`, la estructura objetivo está en `docs/estatus-mitad.md`, sección "03 Guía de estructura IEEE".

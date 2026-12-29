@@ -34,3 +34,12 @@ Decisiones metodológicas y de diseño del proyecto. Cada entrada la propone un 
 - **Alternativas:** Quarto + APA 7 (propuesta inicial, antes de conocer el kit); R.
 - **Decisión y motivo:** LaTeX con `IEEEtran`, citas IEEE (BibTeX) y Python (pandas, SciPy, matplotlib). Lo impone la plantilla del docente y continúa el trabajo ya hecho.
 - **Issue/PR:** commit "Estructura inicial del proyecto".
+
+### D-003 — Estructura IEEE, no IMRyD
+- **Fecha:** 2026-12-28
+- **Propone:** humano | **Confirma:** humano
+- **Estado:** aceptada
+- **Contexto:** el diagnóstico inicial mezclaba IEEE con la lógica IMRyD.
+- **Alternativas:** IMRyD (Introducción, Métodos, Resultados, Discusión).
+- **Decisión y motivo:** estructura IEEE de conferencia: I. Introducción, II. Modelado probabilístico y fundamentación estadística, III. Metodología y diseño experimental, IV. Resultados y discusión, V. Conclusiones, Agradecimientos y Referencias. Es la plantilla del docente.
+- **Issue/PR:** commit de entorno de trabajo.

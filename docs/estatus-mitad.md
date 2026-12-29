@@ -77,31 +77,33 @@ Formular y ejecutar una auditoría estadística de caja negra con la prueba de b
 
 ---
 
-## 03 Guía de estructura: IEEE con lógica IMRyD
+## 03 Guía de estructura IEEE
 
 > [!summary] TL;DR
-> La guía que manda es la **plantilla IEEE de conferencia** (`IEEEtran`) entregada por el docente, con citas numéricas IEEE. Por dentro sigue la lógica **IMRyD** (Introducción, Métodos, Resultados y Discusión), con una sección de marco teórico entre Introducción y Métodos, que es lo habitual en IEEE.
+> El artículo sigue la **estructura IEEE de conferencia** (`IEEEtran.cls` del docente) con citas numéricas IEEE. **No se usa IMRyD.** En IEEE el marco teórico tiene sección propia y lleva las fórmulas, y Resultados y Discusión pueden ir juntos o separados.
 
-### Comparación
-| Criterio | IMRyD clásico | IEEE (lo que usa el artículo) |
+### Diferencias con IMRyD (por qué no lo usamos)
+| Criterio | IMRyD | IEEE (el que seguimos) |
 |---|---|---|
-| Secciones | Introducción, Métodos, Resultados, Discusión, Conclusiones | I. Introducción, II. Marco teórico / modelo, III. Metodología, IV. Resultados, V. Discusión, VI. Conclusiones |
+| Secciones | Introducción, Métodos, Resultados, Discusión, Conclusiones | Secciones numeradas con romanos; incluye marco teórico propio |
 | Fórmulas | En Métodos | En el marco teórico (Sección II) |
-| Citas | Según la revista (APA, Vancouver) | Numéricas `[1]` por orden de aparición |
-| Resumen | Uno | Resumen + *Abstract* + palabras clave / *Index Terms* |
+| Citas | Según la revista (APA, Vancouver) | Numéricas `[1]` en orden de aparición |
+| Inicio | Resumen | Resumen + *Abstract* + palabras clave / *Index Terms* |
 
 ### Estructura objetivo del artículo final
 ```mermaid
 flowchart TD
-    A[Título + autores] --> B[Resumen + Abstract + palabras clave]
+    A[Título + autores IEEE] --> B[Resumen + Abstract + Palabras clave / Index Terms]
     B --> I[I. Introducción<br/>problema, estado del arte, objetivo]
-    I --> II[II. Modelado probabilístico<br/>tablero, E R, Diamante, hipótesis, chi-cuadrado]
-    II --> III[III. Metodología<br/>muestra, potencia, protocolo de registro, software]
-    III --> IV[IV. Resultados<br/>tablas O vs E, chi2, gl, p, efecto, residuos]
-    IV --> V[V. Discusión<br/>interpretación, literatura, limitaciones]
-    V --> VI[VI. Conclusiones]
-    VI --> R[Referencias IEEE]
+    I --> II[II. Modelado probabilístico y fundamentación estadística<br/>tablero, E R, Diamante, hipótesis, chi-cuadrado]
+    II --> III[III. Metodología y diseño experimental<br/>muestra, potencia, protocolo, software]
+    III --> IV[IV. Resultados y discusión<br/>tablas, chi2, gl, p, efecto, residuos, interpretación, limitaciones]
+    IV --> V[V. Conclusiones]
+    V --> AG[Agradecimientos + declaración de uso de IA]
+    AG --> R[Referencias IEEE]
 ```
+
+Las secciones I, II y III ya existen en `Main.tex` con estos nombres. La IV y la V reemplazan a "Resultados preliminares" y "Conclusiones preliminares". Si el docente prefiere Resultados y Discusión separados, se divide la IV en dos.
 
 ### Estado actual frente a esa estructura
 | Sección | Estado en el avance |
@@ -110,9 +112,8 @@ flowchart TD
 | I. Introducción + Estado del arte | ✅ completa |
 | II. Modelado probabilístico | ✅ completa |
 | III. Metodología | 🟡 falta protocolo de registro, potencia, identificación de máquina y app |
-| IV. Resultados preliminares | 🟡 solo análisis teórico de $E[R_k]$ y regla de decisión |
-| V. Discusión | ❌ no existe |
-| Conclusiones preliminares | 🟡 repiten el diseño, no son hallazgos |
+| IV. Resultados y discusión | 🟡 solo análisis teórico de $E[R_k]$ y regla de decisión. No hay discusión |
+| V. Conclusiones | 🟡 repiten el diseño, no son hallazgos |
 | Referencias | ✅ 16 citadas. 🟡 estilo compilado con `ieeetr.bst` en lugar de `IEEEtran.bst` |
 
 Ver también «09 Qué está hecho» y «10 Qué falta».
@@ -392,7 +393,7 @@ Orden sugerido: «17 Hoja de ruta al 100».
 ### Criterios
 | # | Criterio | Excelente (10-9) cuando... | Base |
 |---|---|---|---|
-| C1 | Estructura y formato IEEE | Tiene todos los apartados (título, autores, resumen, *abstract*, palabras clave, I-VI, referencias), usa `IEEEtran` sin desbordes y respeta la extensión | UNAM apartados, IEEE *Compliance* |
+| C1 | Estructura y formato IEEE | Tiene todos los apartados (título, autores, resumen, *abstract*, palabras clave, secciones I-V de IEEE, referencias), usa `IEEEtran` sin desbordes y respeta la extensión | UNAM apartados, IEEE *Compliance* |
 | C2 | Título, resumen y palabras clave | El resumen da objetivo, método, resultados con cifras y conclusión; tiene *abstract*; 4-6 palabras clave | UNAM, IEEE *Clarity* |
 | C3 | Introducción y planteamiento | Problema, justificación, objetivo e hipótesis claros y coherentes entre sí | UNAM cuerpo, IEEE *Scope* |
 | C4 | Estado del arte | Fuentes verificables, actuales y pertinentes; se dice qué aporta este trabajo frente a ellas | IEEE *Novelty*, UNAM tecnicismos |
@@ -515,17 +516,19 @@ flowchart LR
 ## 14 Stack de herramientas
 
 > [!summary] TL;DR
-> El stack mínimo es: **LaTeX con `IEEEtran`** (MiKTeX local + Overleaf para el equipo), **Python con pandas, SciPy y matplotlib**, **Zotero con Better BibTeX** o JabRef para la bibliografía, y **Git + GitHub + VS Code**. Hoy en esta PC **no hay LaTeX ni SciPy instalados**. Hay que instalarlos (te pregunto antes).
+> El stack mínimo es: **LaTeX con `IEEEtran`** (MiKTeX + VS Code; Overleaf para el equipo), **Python con pandas, SciPy y matplotlib**, **Zotero con Better BibTeX** o JabRef para la bibliografía, y **Git + GitHub + VS Code**. Todo quedó instalado el 2026-12-28, salvo Zotero, que es opcional.
 
-### Estado en esta PC (2026-12-28)
+### Estado en esta PC (2026-12-28, tras instalar)
 | Herramienta | ¿Instalada? |
 |---|---|
 | Python 3.15 | ✅ |
-| pandas / SciPy / matplotlib | ❌ SciPy no está. Se instalan con `requirements.txt` |
-| LaTeX (`pdflatex`, `bibtex`) | ❌ |
+| pandas 3.1.2 / NumPy 2.6.0 / SciPy 1.18.1 / matplotlib 3.11.2 | ✅ en `articulo-estadistica\.venv` |
+| MiKTeX 25.12 (usuario) con `ieeetran`, `subfigure`, `cite`, `algorithms` e instalación automática de paquetes | ✅ |
+| VS Code + LaTeX Workshop 10.21 | ✅ |
 | Git 2.56 + GitHub CLI 2.104 | ✅ |
-| VS Code | ✅ |
 | Obsidian | ✅ |
+
+Editor y Overleaf: «18 Editor LaTeX y Overleaf».
 
 ### Comparativa: compilar LaTeX
 | Herramienta | Idoneidad | Licencia / coste | Popularidad | Historia | Seguridad |
@@ -651,6 +654,71 @@ flowchart TD
 | 5 | Evaluar con la «11 Rúbrica de evaluación» y compilar | kiro-cli | Entrega |
 
 Fecha de entrega final: `[PREGUNTAR AL HUMANO]`.
+
+---
+
+## 18 Editor LaTeX: ¿se puede instalar Overleaf?
+
+> [!summary] TL;DR
+> Overleaf no tiene app de escritorio. Se puede instalar **Overleaf Community Edition** en tu PC con Docker, pero para un artículo de 6 páginas no compensa. Lo práctico es **VS Code + LaTeX Workshop + MiKTeX**, que ya quedó instalado. Overleaf.com (gratis) sirve para que tus compañeros vean y comenten.
+
+| Opción | Cómo es | Ventajas | Contras | ¿Para nosotros? |
+|---|---|---|---|---|
+| **VS Code + LaTeX Workshop + MiKTeX** | Editor local; compila al guardar y muestra el PDF al lado | Gratis, sin límite de compilación, funciona con Git y con Kiro | Cada compañero tiene que instalarlo | ✅ **Principal** (ya instalado) |
+| Overleaf.com (gratis) | Editor web | No se instala nada; vista previa | 10 s de compilación, 1 colaborador por proyecto, sin Git ni GitHub en el plan gratis | 🟡 Para compañeros, subiendo `paper/` |
+| Overleaf Community Edition | El mismo Overleaf en tu PC, con [Overleaf Toolkit](https://docs.overleaf.com/on-premises/getting-started/what-is-the-overleaf-toolkit) en Docker | Interfaz de Overleaf sin límites, colaboración en tiempo real | Necesita Docker Desktop (varios GB, servicio en segundo plano), MongoDB y Redis; para que entren otros hay que exponer la PC (por ejemplo, con Tailscale) | ❌ Demasiado pesado para este caso |
+| TeXstudio | Editor LaTeX de escritorio | Ligero, autocompletado de LaTeX | Otro programa más; sin integración con agentes | Opcional |
+
+```mermaid
+flowchart LR
+    VS[VS Code + LaTeX Workshop] -->|Ctrl+S| MK[MiKTeX pdflatex + bibtex]
+    MK --> PDF[paper/Main.pdf]
+    VS -->|git push| GH[(GitHub)]
+    GH -->|Kiro Web edita| GH
+    GH -.copia manual de paper/.-> OL[Overleaf.com para compañeros]
+```
+
+### Cómo compilar en VS Code
+1. Abre la carpeta `articulo-estadistica` en VS Code.
+2. Abre `paper/Main.tex`.
+3. Pulsa **Ctrl+Alt+B** para compilar y **Ctrl+Alt+V** para ver el PDF. La receta `pdflatex → bibtex → pdflatex ×2` está en `.vscode/settings.json`.
+
+Fuentes: [límites de Overleaf](https://docs.overleaf.com/getting-started/free-and-premium-plans/plan-limits), [Overleaf Toolkit](https://docs.overleaf.com/on-premises/getting-started/what-is-the-overleaf-toolkit), [guía de autohospedaje con Docker](https://blog.lrvt.de/selfhosting-overleaf-latex-with-docker/).
+
+---
+
+## 19 ¿Consultar fuera o solo documentar los giros?
+
+> [!summary] TL;DR
+> **Casi todo lo que queda es documentar el campo.** La bibliografía ya alcanza. Fuera solo hay que consultar unas pocas cosas puntuales: al docente, la máquina y la app, y verificar 4 o 5 referencias. Las referencias las pueden revisar los agentes.
+
+### 1. Lo que tú (o el equipo) observas en el campo
+Es lo que ningún agente puede hacer por ti:
+- [ ] **Foto del tablero** y número de cada casilla del 1 al 24, en sentido horario desde una esquina.
+- [ ] **Tabla de pagos real** de la máquina y cómo paga el botón BAR (¿BAR 50 y BAR 100 juntos?).
+- [ ] **Datos de la app:** nombre, desarrollador, versión, sistema operativo y su tabla de pagos.
+- [ ] **Datos de la máquina:** modelo o marca, si se ven; el local se anota sin nombre ("un local de Riobamba").
+- [ ] **Por cada giro:** número de giro, hora, casilla (1-24), figura, apuesta, créditos de la máquina y premio. Si cae Diamante, anotar aparte lo que dio el giro extra.
+- [ ] **Video** de cada sesión (respaldo; no se sube a GitHub).
+- [ ] **Gasto total** y quién lo asumió.
+- [ ] **Incidencias:** errores al anotar, giros repetidos, cambios de máquina.
+
+### 2. Consultas fuera (pocas y concretas)
+| Qué | A quién o dónde | Por qué | Quién |
+|---|---|---|---|
+| Rúbrica oficial, fecha de entrega, extensión máxima, ¿Resultados y Discusión juntos o separados? | Docente | Ajustar la «11 Rúbrica de evaluación» y la estructura | Tú |
+| ¿Hace falta aval ético por jugar con dinero? | Docente | «15 Ética y marco legal» | Tú |
+| DOI de Cochran 1952, Park y Miller 1988, Turner 2004; añadir Cochran 1954 y Cohen 1988 | Crossref / Google Scholar | «I-09 Estilo bibliográfico y DOI» | Kiro Web |
+| Año de la tesis de Aguirre | Repositorio BUAP | Puede estar mal | Kiro Web |
+| Artículo del COIP sobre juegos de azar | Texto oficial del COIP | Un párrafo de contexto legal | Kiro Web |
+
+### 3. Lo que hacen los agentes con tus datos
+```mermaid
+flowchart LR
+    C[Tu registro de campo<br/>CSV + fotos] --> KC[Kiro CLI: análisis y figuras]
+    KC --> KW[Kiro Web: redacta resultados y discusión]
+    KW --> H[Tú revisas y apruebas]
+```
 
 ---
 
@@ -803,6 +871,9 @@ El `.blg` muestra que se compiló con `ieeetr.bst`, el respaldo que se usa cuand
 ### Propuesta
 Compilar con `IEEEtran.bst` (MiKTeX u Overleaf). Completar los DOI marcados `[VERIFICAR]` en «07 Estado del arte». Borrar `Cita1`.
 
+> [!success] 2026-12-28 · kiro-cli
+> Resuelto el estilo: MiKTeX con el paquete ieeetran y bibliographystyle{IEEEtran} fijo en Main.tex. Main.blg ya dice IEEEtran.bst. Siguen pendientes los DOI y borrar Cita1.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -818,7 +889,7 @@ No hay *Abstract* en inglés (el chat dice que el resumen era bilingüe), ni sec
 Son apartados obligatorios del artículo final (C1, C7 y C8 de la rúbrica).
 
 ### Propuesta
-Añadir *Abstract* e *Index Terms*. Mover $E[R_k]$ a la Sección II. Crear IV Resultados, V Discusión y VI Conclusiones según «03 Guía de estructura IEEE».
+Añadir *Abstract* e *Index Terms*. Mover $E[R_k]$ a la Sección II. Reemplazar las secciones preliminares por IV Resultados y discusión y V Conclusiones (estructura IEEE) según «03 Guía de estructura IEEE».
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
