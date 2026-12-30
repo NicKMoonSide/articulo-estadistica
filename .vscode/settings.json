@@ -21,6 +21,8 @@
     }
   ],
   "latex-workshop.latex.autoClean.run": "onBuilt",
+  "latex-workshop.latex.clean.method": "glob",
+  "latex-workshop.latex.clean.fileTypes": ["*.aux", "*.bbl", "*.blg", "*.log", "*.out", "*.toc", "*.lof", "*.lot", "*.fls", "*.fdb_latexmk"],
   "latex-workshop.view.pdf.viewer": "tab",
   "files.encoding": "utf8"
 }
