@@ -1,4 +1,4 @@
-# Evaluación estadística de la aleatoriedad en máquinas tragamonedas perimetrales
+﻿# Evaluación estadística de la aleatoriedad en máquinas tragamonedas perimetrales
 
 Artículo de investigación formativa de la materia de Estadística, carrera de Ingeniería de Software, Escuela Superior Politécnica de Chimborazo (ESPOCH). Se redacta en formato de conferencia IEEE con citas IEEE.
 
@@ -8,7 +8,7 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 
 **Autores:** Melanie Miranda, Fredy Cárdenas, Jaqueline Veloz.
 
-**Estado:** artículo completo (7 páginas, 18 referencias), en `docs/entregas/articulo-final.pdf`. Avance del 50 % en `docs/entregas/avance-50.pdf`. Evaluación con la rúbrica: 81/100 (ver `docs/estatus-mitad.md`).
+**Estado:** artículo completo (8 páginas, 22 referencias), en `docs/entregas/articulo-final.pdf`. Avance del 50 % en `docs/entregas/avance-50.pdf`. Evaluación con la rúbrica: 86/100 (ver `docs/estatus-mitad.md`).
 
 > Si eres un agente de IA, lee primero [`AGENTS.md`](AGENTS.md) y [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
 

@@ -803,6 +803,20 @@ xychart-beta
 
 ---
 
+### Revisión 2 (2026-12-31, tras las mejoras finales): **86/100, aceptado**
+
+| # | Criterio | Antes | Ahora | Qué cambió |
+|---|---|---|---|---|
+| C3 | Introducción | 8 | **9** | Párrafo sobre la relevancia en Ecuador (máquinas sin certificación técnica). |
+| C4 | Estado del arte | 7 | **9** | Pisklak 2020, Barton 2017 y Bhattacharjee y Das 2022, con DOI verificado en Crossref. |
+| C5 | Metodología | 7 | **8** | Fecha, hora, lugar genérico, registrador, costo por giro y app identificada (Tragamonedas Clásico, Real Magic Gaming). Sigue siendo una sola máquina. |
+| C10 | Redacción y ética | 8 | **9** | Frases enfáticas moderadas; gasto declarado; la diferencia de 0,30 USD con el bono queda explicada, no escondida. |
+| | **Total** | **81** | **86** | C1 9, C2 9, C6 8, C7 9, C8 8 y C9 8 sin cambios. |
+
+Lo que queda para subir más: confirmar el año de la tesis de Aguirre (C9), conciliar los 0,30 USD del bono y comparar la Discusión con las revisiones recientes (C8).
+
+---
+
 ## I-01 Afirmación causal excesiva
 
 > [!warning] Prioridad 1 · Sección: II-D, IV, resumen · Responsable sugerido: `kiro-web`
