@@ -722,6 +722,87 @@ flowchart LR
 
 ---
 
+## 20 Datos de campo y resultados preliminares
+
+> [!summary] TL;DR
+> 240 giros físicos y 240 simulados (se quitó la variable horario, D-004). La **máquina física no es uniforme** (χ² = 50,00; p < 0,001; w = 0,46): casi nunca salen BAR 50, BAR 100 ni Diamante. El **simulador sí es compatible con la uniformidad** (χ² = 9,03; p = 0,53). Los dos difieren entre sí (χ² = 40,69; p < 0,001; V = 0,29).
+
+Fuente: `Recursos/Informacion sobre los tiros` → repo `data/conteos.csv`. Texto de inscripción: `docs/entregas/inscripcion-titulo-resumen.md`.
+
+| Categoría | E | Física | Residuo | Simulador | Residuo |
+|---|---|---|---|---|---|
+| Cereza | 70 | 73 | +0,36 | 63 | −0,84 |
+| Manzana | 40 | **57** | **+2,69** | 39 | −0,16 |
+| Naranja | 20 | **31** | **+2,46** | 18 | −0,45 |
+| Coco | 20 | 13 | −1,57 | 21 | +0,22 |
+| Campana | 20 | 25 | +1,12 | 19 | −0,22 |
+| Sandía | 10 | 4 | −1,90 | 7 | −0,95 |
+| Estrella | 10 | 12 | +0,63 | 12 | +0,63 |
+| 77 | 10 | 16 | +1,90 | 12 | +0,63 |
+| BAR 50 | 10 | **0** | **−3,16** | 7 | −0,95 |
+| BAR 100 | 10 | **1** | **−2,85** | 12 | +0,63 |
+| Diamante | 20 | **8** | **−2,68** | **30** | **+2,24** |
+
+```mermaid
+xychart-beta
+    title "Máquina física: observado vs. esperado"
+    x-axis [Cereza, Manzana, Naranja, Coco, Campana, Sandía, Estrella, "77", BAR50, BAR100, Diamante]
+    y-axis "Giros" 0 --> 80
+    bar [73, 57, 31, 13, 25, 4, 12, 16, 0, 1, 8]
+    line [70, 40, 20, 20, 20, 10, 10, 10, 10, 10, 20]
+```
+
+### Lectura
+- En la máquina física, los dos premios mayores casi desaparecen (1 aparición frente a 20 esperadas entre ambos), y el sobrante se reparte entre Manzana y Naranja, que pagan poco. Es compatible con una ponderación en el firmware, pero **no la demuestra** («I-01 Afirmación causal excesiva»).
+- No todo cuadra con "bajar los premios altos": 77 y Campana salen algo **más** de lo esperado. Esto va a la discusión.
+- El simulador solo se desvía en Diamante (30 frente a 20), lo que da más giros extra.
+
+### Avisos sobre los datos
+- [x] **Bono físico:** cuadra: 8 Diamantes = 8 bonos (4 de 1 fruta, 3 de 2 y 1 de 3), 13 frutas en total. Se había sumado mal una columna. En el simulador, 9 de las 70 paradas del bono cayeron de nuevo en Diamante y no dieron nada.
+- [ ] En el archivo físico, las columnas del bono se llaman `diam_sim_*` aunque son de la máquina física. En `data/conteos.csv` ya se llaman `bono_fisica_*`.
+- [ ] La homogeneidad tiene 2 de 22 frecuencias esperadas menores que 5 (mínima 3,5). Cumple la regla de Cochran (≤ 20 % y ninguna < 1).
+- [ ] Hay que actualizar `Main.tex` al diseño de 2 muestras.
+
+---
+
+## 21 Evaluación final del artículo
+
+> [!summary] TL;DR
+> **81/100: cambios menores** (el avance tenía 62). El artículo está completo: tiene resultados reales, análisis reproducible y discusión prudente. Lo que le impide llegar a "aceptado" (≥ 86) es que falta literatura reciente, que la metodología no identifica la app ni las condiciones del registro y que quedan frases infladas en las Secciones I y II.
+
+Rúbrica: «11 Rúbrica de evaluación». Artículo: `articulo-estadistica/docs/entregas/articulo-final.pdf`.
+
+| # | Criterio | Avance | Final | Por qué |
+|---|---|---|---|---|
+| C1 | Estructura y formato IEEE | 7 | **9** | Todos los apartados (resumen, *abstract*, I-V, agradecimientos, referencias), `IEEEtran.bst`, 7 páginas sin errores ni desbordes. |
+| C2 | Título, resumen, palabras clave | 7 | **9** | El resumen da objetivo, método, cifras y conclusión; 6 palabras clave; versión en inglés. |
+| C3 | Introducción y planteamiento | 8 | **8** | Problema, objetivo e hipótesis coherentes. Le falta una justificación breve del interés local. |
+| C4 | Estado del arte | 8 | **7** | 18 fuentes verificables con DOI, pero ninguna posterior a 2015 salvo la tesis de Aguirre (año sin verificar). |
+| C5 | Metodología y diseño | 6 | **7** | Cochran, potencia y protocolo de dos muestras. No identifica la app, la fecha ni quién registró; la apuesta fija a Cereza limita el alcance. |
+| C6 | Rigor estadístico | 5 | **8** | Bondad de ajuste ×2, homogeneidad, residuos, *w* y V de Cramér, regla de Cochran 1954. La independencia es un supuesto declarado, no verificado. |
+| C7 | Resultados | 3 | **9** | Tabla con residuos, 2 figuras y cifras generadas por script; sin interpretación mezclada. |
+| C8 | Discusión y conclusiones | 4 | **8** | No exagera, reconoce casos contrarios (77 y Campana) y limitaciones. Podría compararse más con estudios empíricos previos. |
+| C9 | Referencias | 8 | **8** | Formato IEEE correcto y DOI completos. Falta el año de Aguirre y hay poca literatura reciente. |
+| C10 | Redacción, reproducibilidad, ética | 6 | **8** | Repositorio reproducible, sección de ética, declaración de IA. Quedan frases largas y enfáticas en I y II ("demostró matemáticamente", "riguroso"). |
+| | **Total** | **62** | **81** | |
+
+```mermaid
+xychart-beta
+    title "Avance (62) vs. final (81)"
+    x-axis [C1, C2, C3, C4, C5, C6, C7, C8, C9, C10]
+    y-axis "Puntos" 0 --> 10
+    bar [9, 9, 8, 7, 7, 8, 9, 8, 8, 8]
+    line [7, 7, 8, 8, 6, 5, 3, 4, 8, 6]
+```
+
+### Para llegar a ≥ 86
+1. **C4 y C9:** añadir 2 o 3 referencias verificadas de 2018 en adelante (auditoría de RNG en juegos, *near-miss* o regulación) y confirmar el año de Aguirre. (+2)
+2. **C5:** identificar la app (nombre y versión) y declarar el lugar genérico, las fechas y quién registró. (+1)
+3. **C10:** acortar las frases infladas de las Secciones I y II. (+1)
+4. **C3:** una frase sobre por qué importa en Ecuador (enlazando con la sección de ética). (+1)
+
+---
+
 ## I-01 Afirmación causal excesiva
 
 > [!warning] Prioridad 1 · Sección: II-D, IV, resumen · Responsable sugerido: `kiro-web`
@@ -734,6 +815,9 @@ Rechazar H0 solo indica que los datos no son compatibles con la uniformidad. No 
 
 ### Propuesta
 Redactar: "se rechaza la hipótesis de uniformidad (p < 0,05); las desviaciones se concentran en las categorías X e Y (residuos)". La ponderación se discute como explicación compatible, no como hecho demostrado. Reescribir H1 como "la distribución difiere de la uniforme".
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #16 y #17: H1 y regla de decisión sin afirmar manipulación; H0 en probabilidades.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -752,6 +836,9 @@ Que una muestra rechace H0 y otra no, no demuestra que sean distintas entre sí.
 ### Propuesta
 Añadir Chi-cuadrado de homogeneidad 3 × 11 ($\nu = 20$, crítico 31,410) y comparaciones por pares 2 × 11 ($\nu = 10$) con Bonferroni. Reportar la $V$ de Cramér.
 
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #16: homogeneidad 2 × 11, χ² = 40,69, p < 0,001, V = 0,29.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -768,6 +855,9 @@ Cochran garantiza que la aproximación $\chi^2$ sea válida, pero no que la prue
 
 ### Propuesta
 Cambiar "óptimo" por "suficiente". Añadir el análisis de potencia de «13 Mejoras propuestas» (w = 0,3 → potencia 0,92). Explicar por qué no se usa n = 384. Citar Cochran (1954).
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: potencia, motivo de no usar n = 384 y Cochran 1954.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -786,6 +876,9 @@ Si se apuesta una sola vez al BAR, el retorno bajo uniformidad es $(50 + 100)/24
 ### Propuesta
 Confirmar en la máquina cómo paga el botón BAR. Presentar el $E[R]$ por botón (9 apuestas reales) y mantener las 11 categorías solo para la prueba estadística, que no cambia.
 
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: retorno del botón BAR en condicional. Falta confirmar cómo paga BAR 50 (issue #20).
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -802,6 +895,9 @@ Con otra tabla de pagos la app no es equivalente en lo económico, aunque la pru
 
 ### Propuesta
 Anotar nombre, desarrollador, versión, sistema operativo y fecha. Describir su tabla de pagos. Llamarla "simulador con el mismo tablero de 24 casillas".
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: simulador del mismo tablero, sin pagos no verificados.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -820,6 +916,12 @@ La prueba $\chi^2$ exige independencia. Si la máquina compensa, el supuesto fal
 ### Propuesta
 Registrar los giros en orden y aplicar la prueba de rachas y la de transiciones («13 Mejoras propuestas» M4). Declarar el supuesto como limitación si no se prueba.
 
+> [!success] 2026-12-31 · kiro-cli · bloqueada
+> PR #18: script y plantilla listos y validados con datos simulados. Falta el registro giro a giro (issue #7).
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> D-005: sin rachas; independencia declarada como supuesto no verificado.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -837,6 +939,12 @@ Es una afirmación verificable que hoy no tiene respaldo. Además, el diseño no
 ### Propuesta
 Fotografiar el tablero y dibujar un esquema numerado del 1 al 24 (nueva figura). Registrar la casilla en cada giro. Si no se mide, presentar el near-miss como motivación teórica, no como resultado.
 
+> [!success] 2026-12-31 · kiro-cli · parcial
+> PR #18: motivación teórica. El humano verificó el mapa; kiro-web corrige los vecinos reales en el issue #20.
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #22: mapa verificado (data/mapa_tablero.csv), Fig. 2 numerada y vecinos reales en el texto.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -853,6 +961,9 @@ Es una inconsistencia de redacción. Además, la conclusión sobre el horario es
 
 ### Propuesta
 Unificar a "13h00 (mediodía)". Registrar los créditos de la máquina antes de cada bloque. Presentar el horario como exploratorio y, si se puede, repetir en dos días.
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> D-004: sin horarios ni tolva.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -874,6 +985,9 @@ Compilar con `IEEEtran.bst` (MiKTeX u Overleaf). Completar los DOI marcados `[VE
 > [!success] 2026-12-28 · kiro-cli
 > Resuelto el estilo: MiKTeX con el paquete ieeetran y bibliographystyle{IEEEtran} fijo en Main.tex. Main.blg ya dice IEEEtran.bst. Siguen pendientes los DOI y borrar Cita1.
 
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: DOI verificados en Crossref, título de Turner corregido, Cochran 1954 añadido, Cita1 borrada. Solo falta el año de Aguirre.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -890,6 +1004,9 @@ Son apartados obligatorios del artículo final (C1, C7 y C8 de la rúbrica).
 
 ### Propuesta
 Añadir *Abstract* e *Index Terms*. Mover $E[R_k]$ a la Sección II. Reemplazar las secciones preliminares por IV Resultados y discusión y V Conclusiones (estructura IEEE) según «03 Guía de estructura IEEE».
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #16: abstract, IV. Resultados y discusión, V. Conclusiones.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -908,6 +1025,9 @@ Confunde a quien retome el trabajo y rompe la reproducibilidad.
 ### Propuesta
 Usar como canónica la versión interior («08 Inventario de recursos»). En el repo, ruta del CSV relativa al script. Reescribir el análisis según «13 Mejoras propuestas». Anotar el Diamante como "giro extra" y no como 0.
 
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: script y plantilla viejos borrados, contexto reparado, figuras deterministas.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -924,6 +1044,9 @@ No afecta al artículo, pero sí a la defensa oral.
 
 ### Propuesta
 Actualizar al final, cuando haya resultados: k = 11, gl = 10, 18,307, más los resultados reales.
+
+> [!success] 2026-12-31 · kiro-cli · pospuesta
+> Se hará después, a pedido del humano (issue #13).
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
@@ -942,6 +1065,9 @@ Es un riesgo para el equipo y un hueco de cumplimiento (C10 e IEEE *Compliance*)
 ### Propuesta
 Ver «15 Ética y marco legal»: anonimizar, declarar el gasto, añadir contexto legal y de salud pública, y consultar al docente.
 
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #18: III-C con el Decreto Ejecutivo 873. Opcional: gasto y consulta al docente.
+
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
 
 ---
@@ -958,5 +1084,8 @@ IEEE pide declarar el uso de IA generativa en el texto.
 
 ### Propuesta
 Añadir una frase en Agradecimientos o en Metodología indicando las herramientas y el uso que se les dio. Los autores verifican todo.
+
+> [!success] 2026-12-31 · kiro-cli · resuelta
+> PR #16: Agradecimientos con declaración de uso de IA.
 
 Volver a «12 Evaluación del avance» · «00 Estatus Mitad»
