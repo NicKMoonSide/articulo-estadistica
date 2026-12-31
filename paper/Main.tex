@@ -189,7 +189,7 @@ E[R_k] = M_k \cdot P(F_k) = M_k \cdot \left(\frac{c_k}{24}\right).
 
 En un sistema de apuestas comercialmente sostenible para el operador, la estructura de pagos debe satisfacer que $E[R_k] < 1.00$ ($\text{RTP} < 100\%$) \cite{Turner2004, Harrigan2009}. Sin embargo, al evaluar los multiplicadores reales del tablero físico (Tabla~\ref{tab:parametrizacion}), se comprueba que mientras las frutas de alta frecuencia mantienen un retorno favorable a la casa —Cereza ($E[R_1] = 0.5833$), Manzana ($E[R_2] = 0.8333$), Naranja ($E[R_3] = 0.8333$) y Sandía ($E[R_6] = 0.8333$)—, existen seis categorías donde la esperanza matemática bajo uniformidad supera la unidad: Coco ($M_4 = 15, c_4 = 2 \implies E[R_4] = 1.25$), Campana ($M_5 = 20, c_5 = 2 \implies E[R_5] = 1.67$), Estrella ($M_7 = 30, c_7 = 1 \implies E[R_7] = 1.25$), Doble Siete 77 ($M_8 = 40, c_8 = 1 \implies E[R_8] = 1.67$), BAR 50 ($M_9 = 50, c_9 = 1 \implies E[R_9] = 2.08$) y BAR 100 ($M_{10} = 100, c_{10} = 1 \implies E[R_{10}] = 4.17$).
 
-Esta asimetría demuestra analíticamente dos principios arquitectónicos del sistema:
+Esta asimetría sugiere dos características de diseño del sistema:
 \begin{enumerate}
     \item \textbf{Necesidad de ponderación en el firmware:} Si el microcontrolador empleara una distribución uniforme pura, la máquina sería financieramente deficitaria ante cualquier jugador que apueste sistemáticamente a las figuras centrales y superiores. Por tanto, el software debe implementar un vector de probabilidades internas ocultas $W = \{w_1, w_2, \dots, w_{11}\}$ tal que $w_k \ll c_k/24$ para los multiplicadores altos, forzando a que el retorno real cumpla $E_{\text{real}}[R_k] = M_k \cdot w_k < 1.00$ \cite{Harrigan2009}.
     \item \textbf{Inducción estructural del efecto \textit{near-miss}:} En el circuito físico de 24 casillas (Fig.~\ref{fig:maquinas}a), las casillas unitarias de máximo valor (BAR 50, BAR 100 y 77) se encuentran flanqueadas de forma contigua por casillas de Cereza ($\times 2$) y Manzana ($\times 5$). Al incrementar algorítmicamente el peso de parada en Cereza y Manzana, el cursor luminoso se detiene con elevada frecuencia a tan solo un paso de distancia de los premios mayores, reproduciendo en el tablero perimetral el mecanismo de \textit{high award symbol ratios} y casi acierto descrito por Reid \cite{Reid1986}, Harrigan \cite{Harrigan2008} y Dixon \textit{et al.} \cite{Dixon2013}.
@@ -207,7 +207,7 @@ E_k = n \cdot P(F_k) = n \cdot \left(\frac{c_k}{24}\right).
 
 Se plantean las siguientes hipótesis estadísticas para cada uno de los dos escenarios evaluados (máquina física $M_F$ y simulador $M_S$):
 \begin{itemize}
-    \item \textbf{Hipótesis Nula ($H_0$):} El algoritmo generador de resultados sigue la distribución de probabilidad uniforme discreta inducida por la configuración física del tablero ($O_k = E_k, \forall k \in \{1, \dots, 11\}$).
+    \item \textbf{Hipótesis Nula ($H_0$):} El algoritmo generador de resultados sigue la distribución de probabilidad uniforme discreta inducida por la configuración física del tablero ($P(F_k) = c_k/24, \forall k \in \{1, \dots, 11\}$).
     \item \textbf{Hipótesis Alternativa ($H_1$):} La distribución de las paradas difiere de la uniforme inducida por el tablero ($P(F_k) \neq c_k/24$ para al menos una categoría $k$).
 \end{itemize}
 
@@ -228,12 +228,12 @@ Adoptando un nivel de significancia estándar en auditoría de ingeniería de $\
 \chi^2_{\text{crítico}} = \chi^2_{0.05, 10} = 18.307.
 \label{eq:valor_critico}
 \end{equation}
-Si el estadístico muestral calculado cumple $\chi^2_{\text{calc}} > 18.307$ (lo que equivale a obtener un $p\text{-valor} < 0.05$ según el criterio de decisión de \textit{NIST SP 800-22} \cite{NIST2010} y \textit{TestU01} \cite{LEcuyer2007}), se rechazará la hipótesis nula $H_0$: las paradas no siguen la distribución uniforme del tablero. El rechazo no identifica por sí solo la causa; los residuos estandarizados indican qué categorías se desvían y en qué sentido.
+Si el estadístico muestral calculado cumple $\chi^2_{\text{calc}} > 18.307$ (equivalente a $p < 0{,}05$), se rechazará la hipótesis nula $H_0$: las paradas no siguen la distribución uniforme del tablero. El rechazo no identifica por sí solo la causa; los residuos estandarizados indican qué categorías se desvían y en qué sentido.
 
 \section{Metodología y Diseño Experimental}
 
 \subsection{Determinación del Tamaño de Muestra ($n = 240$ Giros)}
-Para garantizar que la aproximación de la distribución discreta al estadístico continuo $\chi^2$ sea válida sin pérdida de potencia estadística, se aplica la condición estructural de Cochran \cite{Cochran1952}, la cual exige que ninguna frecuencia esperada $E_k$ sea inferior a 5 observaciones ($E_k \ge 5, \forall k$).
+Para garantizar que la aproximación de la distribución discreta al estadístico continuo $\chi^2$ sea válida, se aplica la condición estructural de Cochran \cite{Cochran1952}, la cual exige que ninguna frecuencia esperada $E_k$ sea inferior a 5 observaciones ($E_k \ge 5, \forall k$).
 
 Identificando en la Tabla~\ref{tab:parametrizacion} que existen cinco categorías críticas con presencia unitaria en el tablero ($c_k = 1$ para Sandía, Estrella, 77, BAR 50 y BAR 100), cuya probabilidad teórica mínima es $P_{\min} = 1/24$, el límite inferior absoluto para el tamaño de muestra es:
 \begin{equation}
@@ -304,7 +304,7 @@ El patrón de la máquina física coincide con lo que anticipa el análisis de r
 El simulador, en cambio, es compatible con un generador uniforme, lo que concuerda con el uso de generadores equidistribuidos en software recreativo \cite{Matsumoto1998} y con la ausencia de un incentivo económico para ponderar. Su exceso de Diamante merece una muestra mayor antes de interpretarse.
 
 \subsection{Limitaciones}
-Se estudió una sola máquina física y una sola aplicación, por lo que los resultados no se generalizan a otros modelos. El registro fue manual, con posible error del observador. La prueba supone que los giros son independientes; si el firmware ajusta los pagos según el historial de jugadas, ese supuesto no se cumple, y su verificación requiere registrar la secuencia completa de giros. Por último, la potencia para efectos pequeños es baja ($\resPotPeq$), de modo que el no rechazo en el simulador no descarta desviaciones leves.
+Se estudió una sola máquina física y una sola aplicación, por lo que los resultados no se generalizan a otros modelos. En la máquina física se apostó siempre a Cereza; si el firmware decide la parada según la apuesta, la distribución observada corresponde solo a esa condición. El registro fue manual, con posible error del observador. La prueba supone que los giros son independientes; si el firmware ajusta los pagos según el historial de jugadas, ese supuesto no se cumple, y su verificación requiere registrar la secuencia completa de giros. Por último, la potencia para efectos pequeños es baja ($\resPotPeq$), de modo que el no rechazo en el simulador no descarta desviaciones leves.
 
 \section{Conclusiones}
 \begin{enumerate}
