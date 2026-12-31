@@ -1,3 +1,5 @@
+> **Nota (2026-12-30, kiro-cli):** documento histórico del kit original. El diseño de 3 muestras (13h00, 16h00, simulador) fue reemplazado por 2 muestras (física y simulador) en la decisión D-004 de `docs/DECISIONES.md`. Se repararon los símbolos LaTeX dañados (`\approx`, `\nu`, `\alpha`).
+
 # Contexto del Proyecto para Redacción del Artículo IEEE (ESPOCH)
 
 ## 1. Información General
@@ -13,21 +15,19 @@
 - **Espacio muestral del tablero ($N$):** 24 casillas luminosas en recorrido perimetral.
 - **Categorías evaluadas ($k$):** 11 categorías mutuamente excluyentes (se separan explícitamente `BAR 50` y `BAR 100` como 2 categorías distintas porque tienen diferente oportunidad de salir y diferente impacto financiero).
 - **Distribución de casillas ($c_k$):**
-  1. Cereza: 7 casillas ($P = 7/24 pprox 29.17\%$, $E_k = 70$)
-  2. Manzana: 4 casillas ($P = 4/24 pprox 16.67\%$, $E_k = 40$)
-  3. Naranja: 2 casillas ($P = 2/24 pprox 8.33\%$, $E_k = 20$)
-  4. Coco: 2 casillas ($P = 2/24 pprox 8.33\%$, $E_k = 20$)
-  5. Campana: 2 casillas ($P = 2/24 pprox 8.33\%$, $E_k = 20$)
-  6. Sandía: 1 casilla ($P = 1/24 pprox 4.17\%$, $E_k = 10$)
-  7. Estrella: 1 casilla ($P = 1/24 pprox 4.17\%$, $E_k = 10$)
-  8. Doble Siete (77): 1 casilla ($P = 1/24 pprox 4.17\%$, $E_k = 10$)
-  9. BAR 50: 1 casilla ($P = 1/24 pprox 4.17\%$, $E_k = 10$)
-  10. BAR 100: 1 casilla ($P = 1/24 pprox 4.17\%$, $E_k = 10$)
-  11. Diamante / Giro Extra (Once More): 2 casillas ($P = 2/24 pprox 8.33\%$, $E_k = 20$)
-- **Grados de libertad ($
-u$):** $
-u = k - 1 = 11 - 1 = 10$.
-- **Nivel de significancia ($lpha$):** $0.05$ ($95\%$ de confianza).
+  1. Cereza: 7 casillas ($P = 7/24 \approx 29.17\%$, $E_k = 70$)
+  2. Manzana: 4 casillas ($P = 4/24 \approx 16.67\%$, $E_k = 40$)
+  3. Naranja: 2 casillas ($P = 2/24 \approx 8.33\%$, $E_k = 20$)
+  4. Coco: 2 casillas ($P = 2/24 \approx 8.33\%$, $E_k = 20$)
+  5. Campana: 2 casillas ($P = 2/24 \approx 8.33\%$, $E_k = 20$)
+  6. Sandía: 1 casilla ($P = 1/24 \approx 4.17\%$, $E_k = 10$)
+  7. Estrella: 1 casilla ($P = 1/24 \approx 4.17\%$, $E_k = 10$)
+  8. Doble Siete (77): 1 casilla ($P = 1/24 \approx 4.17\%$, $E_k = 10$)
+  9. BAR 50: 1 casilla ($P = 1/24 \approx 4.17\%$, $E_k = 10$)
+  10. BAR 100: 1 casilla ($P = 1/24 \approx 4.17\%$, $E_k = 10$)
+  11. Diamante / Giro Extra (Once More): 2 casillas ($P = 2/24 \approx 8.33\%$, $E_k = 20$)
+- **Grados de libertad ($\nu$):** $\nu = k - 1 = 11 - 1 = 10$.
+- **Nivel de significancia ($\alpha$):** $0.05$ ($95\%$ de confianza).
 - **Valor crítico Chi-cuadrado ($\chi^2_{0.05, 10}$):** $18.307$.
 - **Tamaño de muestra por escenario ($n$):** $240$ giros (justificado por el criterio de Cochran $E_k \ge 5$, logrando $E_{\min} = 10$).
 - **Diseño de muestreo (3 muestras de 240 giros = 720 giros totales):**

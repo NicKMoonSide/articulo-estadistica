@@ -46,9 +46,19 @@ Decisiones metodológicas y de diseño del proyecto. Cada entrada la propone un 
 
 ### D-004 — Diseño con dos muestras (se quita el horario)
 - **Fecha:** 2026-12-30
-- **Propone:** humano | **Confirma:** humano (pendiente de confirmar la interpretación)
-- **Estado:** propuesta
+- **Propone:** humano | **Confirma:** humano (2026-12-31)
+- **Estado:** confirmada (2026-12-31)
 - **Contexto:** los datos de campo traen una sola columna física (240 giros) y una del simulador (240). Según `Recursos/Informacion sobre los tiros/Info.txt`, la variable de las 13h00 y las 16h00 sale de la investigación.
 - **Alternativas:** mantener 3 muestras (13h00, 16h00, simulador; 720 giros).
 - **Decisión y motivo:** 2 muestras, física y simulador (480 giros). Pruebas: bondad de ajuste en cada una (gl = 10) y homogeneidad 2 × 11 (gl = 10). Reemplaza el diseño de 3 muestras de `INSTRUCCIONES_PROYECTO.md`.
-- **Issue/PR:** commit de datos de campo.
+- **Issue/PR:** commit de datos de campo; confirmada y cierra #9 (PR de kiro-web)
+
+### D-005 — Sin prueba de rachas: el análisis se centra en la distribución
+- **Fecha:** 2026-12-31
+- **Propone:** humano | **Confirma:** humano
+- **Estado:** aceptada
+- **Contexto:** los datos de campo (`Recursos/Informacion sobre los tiros`) solo tienen conteos acumulados por categoría; no hay secuencia de giros, así que no se pueden aplicar rachas ni transiciones.
+- **Alternativas:** repetir el trabajo de campo registrando giro a giro (scripts preparados en el PR #18 y luego retirados).
+- **Decisión y motivo:** el artículo se centra en la distribución de probabilidad de las paradas (bondad de ajuste y homogeneidad). La independencia se declara como supuesto no verificado en Metodología y Limitaciones. Se retiran `analysis/independencia.py`, su prueba y la plantilla giro a giro.
+- **Issue/PR:** #7, #18.
+
