@@ -82,6 +82,12 @@ m = {
 }
 lineas = ["% Generado por analysis/analisis_chi2.py. No editar a mano."]
 lineas += [f"\\newcommand{{\\res{k_}}}{{{v}}}" for k_, v in m.items()]
+
+# Versión en inglés (punto decimal) para el abstract
+punto = lambda s: s.replace("{,}", ".")
+m_en = {k_: punto(v) for k_, v in m.items()}
+lineas += ["% Inglés (punto decimal)"]
+lineas += [f"\\newcommand{{\\resEn{k_}}}{{{v}}}" for k_, v in m_en.items()]
 (FIG / "resultados.tex").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
 filas = []
