@@ -49,3 +49,10 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** el *abstract* en inglés tiene cifras escritas a mano y deben salir de las macros de `figures/resultados.tex`. I-04, I-07, ética y D-004, `humano`. Compilar el PDF, `kiro-cli`.
 - **Decisiones:** ninguna.
 - **Avisos:** no se tocaron cifras a mano.
+
+### 2026-12-31 — kiro-cli — #17, #16, #7, #10, #12
+- **Hecho:** revisado y fusionado el PR #17 en `kiro-cli/resultados-dos-muestras`. PDF compilado con `IEEEtran.bst`: 7 páginas, 0 errores, 17 referencias. *Abstract* en inglés con macros `\resEn...`. #10: DOI verificados en Crossref, título de Turner corregido ("Actually Work?"), Cochran 1954 añadido, `Cita1` borrada. #7: `analysis/independencia.py`, su prueba y `data/plantilla_registro_giros.csv`. #12: script y plantilla obsoletos borrados, contexto reparado, figuras deterministas.
+- **Pendiente:** `humano`: fusionar #16 y el PR de esta rama, confirmar D-004, registro giro a giro para #7 (si se repite el campo), año de la tesis de Aguirre (#10).
+- **Decisiones:** ninguna nueva.
+- **Avisos:** el PR de esta rama apunta a `kiro-cli/resultados-dos-muestras`; hay que fusionar primero ese (o el #16 arrastra este cambio si se fusiona antes en su rama).
+
