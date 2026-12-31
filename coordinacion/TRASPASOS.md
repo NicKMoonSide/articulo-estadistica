@@ -31,3 +31,8 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** issues I-01 a I-14 en GitHub.
 - **Decisiones:** D-003 (estructura IEEE con IV Resultados y discusión y V Conclusiones).
 - **Avisos:** `kiro-web`, la estructura objetivo está en `docs/estatus-mitad.md`, sección "03 Guía de estructura IEEE".
+
+### 2026-12-30 — kiro-web — #14 (ética y marco legal)
+- **Hecho:** nueva subsección «Consideraciones Éticas y Marco Legal» en `paper/Main.tex` (fin de III. Metodología): contexto legal (Decreto 873, consulta de 2011), anonimización, declaración del gasto, salud pública (Dixon 2013), uso de IA y consulta al docente. Dos entradas nuevas en `paper/Cite_IEEE.bib` (`GamingLawLatam`, `MinGobierno`).
+- **Pendiente (`humano`):** completar los marcadores `[COMPLETAR]` en el texto (monto del gasto, quién lo asume, respuesta del docente); verificar las dos fuentes (daban HTTP 403) y el artículo exacto del COIP, que no se citó; decidir si hace falta la alternativa de solo observar (cambiaría `docs/DECISIONES.md`). No se pudo compilar el PDF (no hay `pdflatex` en este entorno): `kiro-cli` debe compilar y revisar.
+- **Avisos:** no se tocaron `analysis/` ni `data/`; el artículo aún describe 3 muestras (pendiente D-004).

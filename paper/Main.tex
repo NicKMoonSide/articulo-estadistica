@@ -266,6 +266,16 @@ Atendiendo al diseño experimental comparativo, la recolección de datos se estr
 
 La Tabla~\ref{tab:matriz_muestreo} presenta el instrumento de consolidación de datos diseñado para registrar las frecuencias observadas $O_{k,1}$ (13h00), $O_{k,2}$ (16h00) y $O_{k,3}$ (Simulador) frente a la frecuencia esperada $E_k$, a partir de las cuales se calcularán los tres estadísticos de prueba $\chi^2_{13\text{h}}$, $\chi^2_{16\text{h}}$ y $\chi^2_{\text{sim}}$.
 
+\subsection{Consideraciones Éticas y Marco Legal}
+En Ecuador, la consulta popular del 7 de mayo de 2011 derivó en la prohibición de los casinos y las salas de juego, y la autoridad ha ejecutado decomisos de máquinas tragamonedas en aplicación del Decreto Ejecutivo 873 \cite{GamingLawLatam, MinGobierno}. Este estudio no promueve ni incentiva el juego: las máquinas se tratan como un objeto de auditoría estadística de caja negra, y el equipo no obtiene ni busca obtener ganancias de ellas. Para reducir el riesgo del equipo y de terceros se adoptan las siguientes medidas:
+\begin{itemize}
+    \item \textbf{Anonimización:} no se identifica el local ni a las personas presentes; el establecimiento se describe únicamente como ``un establecimiento de Riobamba'', y los registros de giros no contienen datos personales.
+    \item \textbf{Declaración del gasto:} el costo de los giros reales de la máquina física (monto: [COMPLETAR por el equipo]) fue asumido por [COMPLETAR: quién lo asume]. La muestra del simulador no implica gasto de dinero real.
+    \item \textbf{Salud pública:} los eventos de casi acierto se asocian con la persistencia en el juego y con el juego problemático \cite{Dixon2013}. Por ello, el equipo no apuesta más giros que los necesarios para alcanzar $n = 240$ por serie, y los resultados no deben leerse como una guía para apostar.
+    \item \textbf{Uso de herramientas de IA:} en la redacción y el análisis se emplearon herramientas de inteligencia artificial (Gemini, Antigravity y Kiro); el equipo revisó su salida, y los valores numéricos del artículo provienen de los scripts de análisis del repositorio.
+    \item \textbf{Consulta al docente:} [COMPLETAR por el equipo: resultado de la consulta al docente sobre la necesidad de un aval ético o una carta].
+\end{itemize}
+
 \section{Resultados Preliminares y Criterio de Decisión}
 En la presente etapa de avance (50\% del estudio), la parametrización matemática del tablero demuestra que 6 de las 10 categorías de apuesta directa presentan valores de retorno esperado $E[R_k] > 1.00$ bajo un modelo equiprobable (alcanzando $208.3\%$ en BAR 50 y $416.7\%$ en BAR 100). Este hallazgo teórico anticipa que el firmware de la máquina física requiere aplicar una reducción ponderada en la probabilidad de parada de las casillas superiores e inferiores centrales para preservar la viabilidad económica del dispositivo.
 
