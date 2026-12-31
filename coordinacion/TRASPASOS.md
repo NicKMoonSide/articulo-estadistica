@@ -31,3 +31,9 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** issues I-01 a I-14 en GitHub.
 - **Decisiones:** D-003 (estructura IEEE con IV Resultados y discusión y V Conclusiones).
 - **Avisos:** `kiro-web`, la estructura objetivo está en `docs/estatus-mitad.md`, sección "03 Guía de estructura IEEE".
+
+### 2026-12-30 — kiro-web — #11
+- **Hecho:** en `paper/Main.tex` se añadió *Abstract* e *Index Terms* en inglés. Se reemplazaron «Resultados preliminares» y «Conclusiones preliminares» por IV Resultados y Discusión y V Conclusiones. El análisis de $E[R_k]$ ya estaba en la Sección II.
+- **Pendiente:** compilar el PDF y revisar desbordes (`kiro-cli`, no hay LaTeX en el entorno web). Rellenar la sección IV con tablas, $\chi^2$, $p$, tamaño de efecto y residuos cuando el script de análisis esté listo.
+- **Decisiones:** ninguna. El texto mantiene el diseño de 3 muestras porque D-004 sigue en estado propuesta.
+- **Avisos:** no se incluyó ninguna cifra de `data/conteos.csv` en el artículo, porque cada número debe salir de un script de `analysis/`.

@@ -78,6 +78,17 @@ Las máquinas recreativas electrónicas de circuito perimetral (conocidas popula
 aleatoriedad, bondad de ajuste Chi-cuadrado, distribución uniforme, generador de números pseudoaleatorios (PRNG), máquinas tragamonedas perimetrales, retorno al jugador (RTP).
 \end{IEEEkeywords}
 
+\begin{otherlanguage}{english}
+\begin{abstract}
+Arcade-style perimeter slot machines and their mobile simulator counterparts appear to offer an equiprobable game of chance on a 24-cell board. Their behavior, however, is governed by microcontrollers and pseudorandom number generators (PRNG) that often use weighted probabilities to guarantee an operator margin. This article proposes a black-box statistical audit based on the chi-square ($\chi^2$) goodness-of-fit test, to check whether observed frequencies are consistent with the discrete uniform distribution suggested by the board geometry. The sample space of $N = 24$ cells is grouped into $k = 11$ mutually exclusive event categories, with the BAR 50 and BAR 100 jackpots kept separate because their payouts differ. Cochran's criterion ($E_k \ge 5$) yields a sample size of $n = 240$ independent spins per scenario, with a minimum expected frequency of $E_{\min} = 10$. The design uses three samples of 240 spins each (720 observations): the physical machine at 13h00 and at 16h00, and a mobile simulator app. With $\nu = 10$ degrees of freedom and a significance level $\alpha = 0.05$, the critical rejection threshold is $\chi^2_{0.05, 10} = 18.307$. The field results are pending and are not reported in this version.
+\end{abstract}
+
+\renewcommand{\IEEEkeywordsname}{Index Terms}
+\begin{IEEEkeywords}
+randomness, chi-square goodness of fit, uniform distribution, pseudorandom number generator (PRNG), perimeter slot machines, return to player (RTP).
+\end{IEEEkeywords}
+\end{otherlanguage}
+
 \IEEEpeerreviewmaketitle
 
 \section{Introducción}
@@ -266,20 +277,25 @@ Atendiendo al diseño experimental comparativo, la recolección de datos se estr
 
 La Tabla~\ref{tab:matriz_muestreo} presenta el instrumento de consolidación de datos diseñado para registrar las frecuencias observadas $O_{k,1}$ (13h00), $O_{k,2}$ (16h00) y $O_{k,3}$ (Simulador) frente a la frecuencia esperada $E_k$, a partir de las cuales se calcularán los tres estadísticos de prueba $\chi^2_{13\text{h}}$, $\chi^2_{16\text{h}}$ y $\chi^2_{\text{sim}}$.
 
-\section{Resultados Preliminares y Criterio de Decisión}
-En la presente etapa de avance (50\% del estudio), la parametrización matemática del tablero demuestra que 6 de las 10 categorías de apuesta directa presentan valores de retorno esperado $E[R_k] > 1.00$ bajo un modelo equiprobable (alcanzando $208.3\%$ en BAR 50 y $416.7\%$ en BAR 100). Este hallazgo teórico anticipa que el firmware de la máquina física requiere aplicar una reducción ponderada en la probabilidad de parada de las casillas superiores e inferiores centrales para preservar la viabilidad económica del dispositivo.
-
-Una vez completado el levantamiento de las tres muestras ($M_1, M_2, M_3$), los vectores de frecuencias observadas se procesarán mediante un script en lenguaje Python (\texttt{scipy.stats.chisquare}) para obtener los estadísticos $\chi^2_{13\text{h}}$, $\chi^2_{16\text{h}}$ y $\chi^2_{\text{sim}}$ junto con sus respectivos $p$-valores, aplicando la regla de decisión con $\nu = 10$ grados de libertad:
+\section{Resultados y Discusión}
+\subsection{Resultados}
+Los resultados empíricos (tablas de frecuencias observadas y esperadas, estadísticos $\chi^2$, $p$-valores, tamaño de efecto y residuos) se calcularán con \texttt{analysis/calcular\_chi\_cuadrado.py} una vez completado el levantamiento de las tres muestras ($M_1$, $M_2$, $M_3$). En esta versión no se reporta ninguna cifra empírica. Los vectores de frecuencias observadas se procesarán con \texttt{scipy.stats.chisquare} para obtener $\chi^2_{13\text{h}}$, $\chi^2_{16\text{h}}$ y $\chi^2_{\text{sim}}$ con sus $p$-valores, con $\nu = 10$ grados de libertad y la siguiente regla de decisión:
 \begin{itemize}
-    \item Si $\chi^2_{\text{calc}} \le 18.307$ ($p \ge 0.05$): No se rechaza $H_0$; la muestra es compatible con un generador pseudoaleatorio uniforme.
-    \item Si $\chi^2_{\text{calc}} > 18.307$ ($p < 0.05$): Se rechaza $H_0$; se demuestra con un $95\%$ de confianza que el software aplica probabilidades ponderadas no uniformes.
+    \item Si $\chi^2_{\text{calc}} \le 18.307$ ($p \ge 0.05$): no se rechaza $H_0$; la muestra es compatible con un generador pseudoaleatorio uniforme.
+    \item Si $\chi^2_{\text{calc}} > 18.307$ ($p < 0.05$): se rechaza $H_0$; con un nivel de significancia de $0.05$ hay evidencia de que las probabilidades de parada no son uniformes.
 \end{itemize}
 
-\section{Conclusiones Preliminares}
+\subsection{Discusión}
+El modelo de la Sección~II indica que 6 de las 10 categorías de apuesta directa tendrían $E[R_k] > 1.00$ bajo uniformidad. Por eso es plausible que el firmware comercial use probabilidades ponderadas, pero esto es una hipótesis que las muestras deben contrastar. Un resultado que no rechace $H_0$ no probaría uniformidad, solo indicaría que $n = 240$ no detecta un sesgo con esa magnitud. Un rechazo indicaría que las frecuencias difieren de la distribución uniforme, sin identificar por sí solo la causa.
+
+La interpretación final deberá compararse con la literatura citada sobre PRNG y control del RTP \cite{Harrigan2009, Law2015, NIST2010}. Las limitaciones previstas son: (i) una sola unidad física y una sola aplicación, por lo que los resultados no se generalizan a otras máquinas; (ii) $n = 240$ por muestra, con potencia limitada ante sesgos pequeños; (iii) solo se registra la posición de parada primaria, sin los giros adicionales del bono de Diamante; y (iv) el diseño compara horarios, pero no controla el estado interno de la máquina ni la recaudación acumulada.
+
+\section{Conclusiones}
 \begin{enumerate}
-    \item La desagregación de las casillas BAR 50 y BAR 100 en categorías independientes ($k = 11$, $\nu = 10$) permite capturar con precisión la asimetría financiera del tablero, estableciendo un umbral crítico Chi-cuadrado de $18.307$ para $\alpha = 0.05$.
-    \item La definición de un tamaño muestral de $n = 240$ giros por escenario satisface rigurosamente el criterio de Cochran, asegurando frecuencias esperadas enteras ($E_{\min} = 10$) para las cinco figuras unitarias del circuito perimetral.
-    \item El diseño experimental multi-escenario (13h00, 16h00 y simulador digital) permitirá verificar no solo el sesgo estático del firmware, sino también la posible dependencia temporal del algoritmo respecto al horario de operación y la diferencia de comportamiento entre hardware comercial y software recreativo.
+    \item La desagregación de BAR 50 y BAR 100 en categorías propias ($k = 11$, $\nu = 10$) fija un umbral crítico de $\chi^2_{0.05, 10} = 18.307$ y refleja la asimetría de pagos del tablero.
+    \item Bajo un modelo uniforme, 6 de las 10 categorías de apuesta directa tendrían $E[R_k] > 1.00$ (hasta $4.17$ en BAR 100). Esto sugiere que una máquina comercial sostenible requiere probabilidades de parada ponderadas.
+    \item Con $n = 240$ giros por muestra, las cinco categorías unitarias tienen $E_k = 10$, por encima del mínimo de Cochran ($E_k \ge 5$).
+    \item Queda pendiente el análisis de las tres muestras ($M_1$, $M_2$, $M_3$). Solo entonces se podrá responder si las frecuencias observadas se ajustan a la distribución uniforme y si el comportamiento difiere entre horarios y entre la máquina física y el simulador.
 \end{enumerate}
 
 % IEEEtran.bst es obligatorio (paquete ieeetran de MiKTeX/TeX Live; Overleaf lo trae).
