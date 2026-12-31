@@ -43,3 +43,12 @@ Decisiones metodológicas y de diseño del proyecto. Cada entrada la propone un 
 - **Alternativas:** IMRyD (Introducción, Métodos, Resultados, Discusión).
 - **Decisión y motivo:** estructura IEEE de conferencia: I. Introducción, II. Modelado probabilístico y fundamentación estadística, III. Metodología y diseño experimental, IV. Resultados y discusión, V. Conclusiones, Agradecimientos y Referencias. Es la plantilla del docente.
 - **Issue/PR:** commit de entorno de trabajo.
+
+### D-004 — Diseño con dos muestras (se quita el horario)
+- **Fecha:** 2026-12-30
+- **Propone:** humano | **Confirma:** humano (pendiente de confirmar la interpretación)
+- **Estado:** propuesta
+- **Contexto:** los datos de campo traen una sola columna física (240 giros) y una del simulador (240). Según `Recursos/Informacion sobre los tiros/Info.txt`, la variable de las 13h00 y las 16h00 sale de la investigación.
+- **Alternativas:** mantener 3 muestras (13h00, 16h00, simulador; 720 giros).
+- **Decisión y motivo:** 2 muestras, física y simulador (480 giros). Pruebas: bondad de ajuste en cada una (gl = 10) y homogeneidad 2 × 11 (gl = 10). Reemplaza el diseño de 3 muestras de `INSTRUCCIONES_PROYECTO.md`.
+- **Issue/PR:** commit de datos de campo.
