@@ -80,6 +80,21 @@ m = {
     "BonosSim": f"{bS:g}", "FrutasSim": str(fS), "MediaBonoSim": coma(fS / bS), "PerdidasSim": str(pS),
     "DiamFis": str(fis[-1]), "DiamSim": str(sim[-1]),
 }
+# Retorno de la apuesta fija a Cereza (data/economia.csv, dato del humano)
+eco = pd.read_csv(RAIZ / "data" / "economia.csv").iloc[0]
+gasto, perdida, costo = float(eco["gasto_total_usd"]), float(eco["perdida_neta_usd"]), float(eco["costo_por_giro_usd"])
+assert abs(gasto - eco["giros"] * costo) < 1e-9, "El gasto no coincide con giros x costo"
+devuelto = gasto - perdida
+rtp_dinero = devuelto / gasto
+rtp_conteo = fis[0] * 2 / n            # Cereza paga x2
+rtp_teorico = 2 * c[0] / 24
+m.update({
+    "Gasto": f"{gasto:.2f}", "Perdida": f"{perdida:.2f}", "Devuelto": f"{devuelto:.2f}", "CostoGiro": f"{costo:.2f}",
+    "RTPDinero": coma(100 * rtp_dinero, 1), "RTPConteo": coma(100 * rtp_conteo, 1), "RTPTeorico": coma(100 * rtp_teorico, 1),
+})
+if abs(rtp_dinero - rtp_conteo) > 0.005:
+    print(f"AVISO: el retorno en dinero ({rtp_dinero:.3f}) no coincide con el de los conteos ({rtp_conteo:.3f})")
+
 CLAVE = ["Cereza", "Manzana", "Naranja", "Coco", "Campana", "Sandia", "Estrella", "Siete", "BARa", "BARb", "Diam"]
 for i, k_ in enumerate(CLAVE):
     m[f"OFis{k_}"] = str(fis[i])
