@@ -56,3 +56,9 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Decisiones:** ninguna nueva.
 - **Avisos:** el PR de esta rama apunta a `kiro-cli/resultados-dos-muestras`; hay que fusionar primero ese (o el #16 arrastra este cambio si se fusiona antes en su rama).
 
+
+### 2026-12-31 — kiro-web — #9
+- **Hecho:** D-004 confirmada por el humano en el chat; en `docs/DECISIONES.md` pasa de propuesta a confirmada. Issue #9 cerrado por quedar obsoleto.
+- **Pendiente:** `humano`: #5, #6, #8, #14, #13; fusionar #16 y #18.
+- **Decisiones:** D-004 confirmada.
+- **Avisos:** ninguno.
