@@ -62,3 +62,9 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Decisiones:** D-004 aceptada, D-005.
 - **Avisos:** #9 queda resuelto por D-004: el texto ya no menciona horarios ni la tolva.
 
+
+### 2026-12-31 — kiro-web — #9
+- **Hecho:** D-004 confirmada por el humano en el chat; en `docs/DECISIONES.md` pasa de propuesta a confirmada. Issue #9 cerrado por quedar obsoleto.
+- **Pendiente:** `humano`: #5, #6, #8, #14, #13; fusionar #16 y #18.
+- **Decisiones:** D-004 confirmada.
+- **Avisos:** ninguno.
