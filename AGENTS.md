@@ -36,5 +36,5 @@ Todo el contenido (artículo, commits, issues, comentarios) se escribe en españ
 
 ## Comandos
 
-- Análisis: `python analysis/analisis_chi2.py` (genera `figures/resultados.tex`; dependencias en `requirements.txt`). Nunca escribas cifras a mano en `Main.tex`: usa las macros `\res...` y `\resEn...`.
+- Análisis: `Rscript analysis/analisis_chi2.R` (principal) o `python analysis/analisis_chi2.py` (equivalente; ambos generan el mismo `figures/resultados.tex`; dependencias en `requirements.txt`). Nunca escribas cifras a mano en `Main.tex`: usa las macros `\res...` y `\resEn...`.
 - PDF: en `paper/`, `pdflatex Main.tex`, `bibtex Main` y `pdflatex Main.tex` dos veces.

@@ -62,3 +62,12 @@ Decisiones metodológicas y de diseño del proyecto. Cada entrada la propone un 
 - **Decisión y motivo:** el artículo se centra en la distribución de probabilidad de las paradas (bondad de ajuste y homogeneidad). La independencia se declara como supuesto no verificado en Metodología y Limitaciones. Se retiran `analysis/independencia.py`, su prueba y la plantilla giro a giro.
 - **Issue/PR:** #7, #18.
 
+### D-006 — El análisis principal pasa a R
+- **Fecha:** 2026-12-31
+- **Propone:** humano | **Confirma:** humano
+- **Estado:** aceptada
+- **Contexto:** la consigna permite trabajar en R; el análisis estaba en Python.
+- **Alternativas:** mantener solo Python.
+- **Decisión y motivo:** `analysis/analisis_chi2.R` (R 4.6.2, solo R base) es el análisis principal y genera las figuras del artículo. `analisis_chi2.py` se conserva como verificación: ambos producen las mismas 180 macros y la misma Tabla II. `esquema_tablero.py` sigue en Python porque solo dibuja la figura del tablero.
+- **Issue/PR:** rama `kiro-cli/analisis-en-r`.
+
