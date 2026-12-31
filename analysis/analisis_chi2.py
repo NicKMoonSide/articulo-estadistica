@@ -111,7 +111,7 @@ ax.set_xticks(x, cat, rotation=55, ha="right")
 ax.set_ylabel("Frecuencia")
 ax.legend(frameon=False, fontsize=7)
 fig.tight_layout()
-fig.savefig(FIG / "observado_vs_esperado.pdf")
+fig.savefig(FIG / "observado_vs_esperado.pdf", metadata={"CreationDate": None})
 
 fig, ax = plt.subplots(figsize=(3.5, 2.3))
 ax.bar(x - 0.2, res["Fis"]["r"], 0.4, label="Máquina física", color="#2b6cb0")
@@ -123,7 +123,7 @@ ax.set_xticks(x, cat, rotation=55, ha="right")
 ax.set_ylabel(r"Residuo $(O_k-E_k)/\sqrt{E_k}$")
 ax.legend(frameon=False, fontsize=7)
 fig.tight_layout()
-fig.savefig(FIG / "residuos.pdf")
+fig.savefig(FIG / "residuos.pdf", metadata={"CreationDate": None})
 
 for k_, v in m.items():
     print(f"{k_:15s} {v}")

@@ -4,7 +4,7 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 
 **Pregunta:** ¿las frecuencias de parada de una máquina de frutas de 24 casillas (a las 13h00 y a las 16h00) y de una app que la simula se ajustan a la distribución uniforme que sugiere el tablero?
 
-**Método:** prueba de bondad de ajuste Chi-cuadrado con $k = 11$ categorías, $\nu = 10$, $\alpha = 0{,}05$ y valor crítico 18,307. Se usan tres muestras de 240 giros.
+**Método:** prueba de bondad de ajuste Chi-cuadrado con $k = 11$ categorías, $\nu = 10$, $\alpha = 0{,}05$ y valor crítico 18,307, y prueba de homogeneidad entre sistemas. Dos muestras de 240 giros: máquina física y simulador (decisión D-004).
 
 **Autores:** Melanie Miranda, Fredy Cárdenas, Jaqueline Veloz.
 
@@ -22,7 +22,8 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 ├── data/
 │   ├── raw/                          Datos originales de campo (NO se suben a GitHub)
 │   ├── processed/                    Datos limpios generados por scripts
-│   └── plantilla_recoleccion_datos.csv
+│   ├── conteos.csv                   Conteos de campo (240 físicos y 240 simulados)
+│   └── plantilla_registro_giros.csv  Plantilla para el registro giro a giro
 ├── docs/
 │   ├── PROTOCOLO.md                  Protocolo de colaboración entre agentes
 │   ├── DECISIONES.md                 Registro de decisiones metodológicas
@@ -50,14 +51,21 @@ python -m venv .venv
 
 ## Reproducir el análisis
 
-1. Copiar los conteos de campo en `data/plantilla_recoleccion_datos.csv`. Cada columna debe sumar 240.
+1. Los conteos están en `data/conteos.csv`. Cada columna de observadas debe sumar 240 (el script lo comprueba).
 2. Ejecutar:
 
 ```powershell
-.\.venv\Scripts\python analysis\calcular_chi_cuadrado.py
+.\.venv\Scripts\python analysis\analisis_chi2.py
 ```
 
-El script muestra $\chi^2$, el p-valor y la decisión para cada escenario. Las mejoras previstas (prueba de homogeneidad, potencia, independencia y figuras) están en `docs/estatus-mitad.md`.
+El script calcula la bondad de ajuste de cada sistema, la homogeneidad, los residuos, la potencia y el bono del Diamante. Escribe `figures/resultados.tex` (las cifras que usa `Main.tex` como macros `\res...`) y las figuras en PDF. Después se recompila el PDF.
+
+3. Independencia de giros (necesita `data/giros.csv`, una fila por giro, con el formato de `data/plantilla_registro_giros.csv`):
+
+```powershell
+.\.venv\Scripts\python analysis\independencia.py
+.\.venv\Scripts\python analysis\test_independencia.py   # validación con datos simulados
+```
 
 ## Compilar el PDF
 
