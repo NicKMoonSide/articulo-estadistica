@@ -86,14 +86,18 @@ gasto, perdida, costo = float(eco["gasto_total_usd"]), float(eco["perdida_neta_u
 assert abs(gasto - eco["giros"] * costo) < 1e-9, "El gasto no coincide con giros x costo"
 devuelto = gasto - perdida
 rtp_dinero = devuelto / gasto
-rtp_conteo = fis[0] * 2 / n            # Cereza paga x2
+cerezas_bono = int(df.loc[df["categoria"] == "Cereza", ["bono_fisica_1f", "bono_fisica_2f", "bono_fisica_3f"]].to_numpy().sum())
+rtp_primaria = fis[0] * 2 / n          # Cereza paga x2 (solo paradas primarias)
+rtp_conteo = (fis[0] + cerezas_bono) * 2 / n   # el bono también paga (dato del humano)
+dif_usd = (fis[0] + cerezas_bono) * 2 * costo - devuelto
 rtp_teorico = 2 * c[0] / 24
 m.update({
     "Gasto": f"{gasto:.2f}", "Perdida": f"{perdida:.2f}", "Devuelto": f"{devuelto:.2f}", "CostoGiro": f"{costo:.2f}",
     "RTPDinero": coma(100 * rtp_dinero, 1), "RTPConteo": coma(100 * rtp_conteo, 1), "RTPTeorico": coma(100 * rtp_teorico, 1),
+    "RTPPrimaria": coma(100 * rtp_primaria, 1), "CerezasBono": str(cerezas_bono), "DifUSD": f"{dif_usd:.2f}",
 })
-if abs(rtp_dinero - rtp_conteo) > 0.005:
-    print(f"AVISO: el retorno en dinero ({rtp_dinero:.3f}) no coincide con el de los conteos ({rtp_conteo:.3f})")
+if abs(dif_usd) > 0.005:
+    print(f"AVISO: los conteos predicen {dif_usd:+.2f} USD respecto al dinero devuelto")
 
 CLAVE = ["Cereza", "Manzana", "Naranja", "Coco", "Campana", "Sandia", "Estrella", "Siete", "BARa", "BARb", "Diam"]
 for i, k_ in enumerate(CLAVE):
