@@ -32,9 +32,9 @@ Todo el contenido (artículo, commits, issues, comentarios) se escribe en españ
 ## Contexto del proyecto
 
 - Tema, parámetros fijos y diagnóstico: [`docs/estatus-mitad.md`](docs/estatus-mitad.md) y [`docs/contexto/`](docs/contexto/).
-- Parámetros que **no se cambian** sin una decisión en `docs/DECISIONES.md`: $N = 24$, $k = 11$ (Cereza 7, Manzana 4, Naranja 2, Coco 2, Campana 2, Sandía 1, Estrella 1, 77 1, BAR 50 1, BAR 100 1, Diamante 2), 3 muestras de $n = 240$, $\nu = 10$, $\alpha = 0{,}05$, crítico 18,307.
+- Parámetros que **no se cambian** sin una decisión en `docs/DECISIONES.md`: $N = 24$, $k = 11$ (Cereza 7, Manzana 4, Naranja 2, Coco 2, Campana 2, Sandía 1, Estrella 1, 77 1, BAR 50 1, BAR 100 1, Diamante 2), 2 muestras de $n = 240$ (física y simulador, D-004), $\nu = 10$, $\alpha = 0{,}05$, crítico 18,307.
 
 ## Comandos
 
-- Análisis: `python analysis/calcular_chi_cuadrado.py` (dependencias en `requirements.txt`).
+- Análisis: `python analysis/analisis_chi2.py` (genera `figures/resultados.tex`; dependencias en `requirements.txt`). Nunca escribas cifras a mano en `Main.tex`: usa las macros `\res...` y `\resEn...`.
 - PDF: en `paper/`, `pdflatex Main.tex`, `bibtex Main` y `pdflatex Main.tex` dos veces.

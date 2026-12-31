@@ -49,3 +49,22 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** el *abstract* en inglés tiene cifras escritas a mano y deben salir de las macros de `figures/resultados.tex`. I-04, I-07, ética y D-004, `humano`. Compilar el PDF, `kiro-cli`.
 - **Decisiones:** ninguna.
 - **Avisos:** no se tocaron cifras a mano.
+
+### 2026-12-31 — kiro-cli — #17, #16, #7, #10, #12
+- **Hecho:** revisado y fusionado el PR #17 en `kiro-cli/resultados-dos-muestras`. PDF compilado con `IEEEtran.bst`: 7 páginas, 0 errores, 17 referencias. *Abstract* en inglés con macros `\resEn...`. #10: DOI verificados en Crossref, título de Turner corregido ("Actually Work?"), Cochran 1954 añadido, `Cita1` borrada. #7: `analysis/independencia.py`, su prueba y `data/plantilla_registro_giros.csv`. #12: script y plantilla obsoletos borrados, contexto reparado, figuras deterministas.
+- **Pendiente:** `humano`: fusionar #16 y el PR de esta rama, confirmar D-004, registro giro a giro para #7 (si se repite el campo), año de la tesis de Aguirre (#10).
+- **Decisiones:** ninguna nueva.
+- **Avisos:** el PR de esta rama apunta a `kiro-cli/resultados-dos-muestras`; hay que fusionar primero ese (o el #16 arrastra este cambio si se fusiona antes en su rama).
+
+### 2026-12-31 — kiro-cli — #4, #5, #6, #7, #8, #9, #13, #14
+- **Hecho:** D-005 (sin rachas). En `Main.tex`: motivo de no usar n = 384 (#4), retorno del botón BAR (#5), app sin "equivalente" ni pagos ×500/×1000 (#6), independencia como supuesto no verificado (#7), *near-miss* como motivación teórica (#8), subsección de ética y contexto legal con el Decreto Ejecutivo 873 (#14). `xurl` para cortar URL largas. 7 páginas, 0 errores, 18 referencias.
+- **Pendiente:** diapositivas y guion (#13), más adelante. Año de la tesis de Aguirre (`[VERIFICAR]` en el `.bib`).
+- **Decisiones:** D-004 aceptada, D-005.
+- **Avisos:** #9 queda resuelto por D-004: el texto ya no menciona horarios ni la tolva.
+
+
+### 2026-12-31 — kiro-web — #9
+- **Hecho:** D-004 confirmada por el humano en el chat; en `docs/DECISIONES.md` pasa de propuesta a confirmada. Issue #9 cerrado por quedar obsoleto.
+- **Pendiente:** `humano`: #5, #6, #8, #14, #13; fusionar #16 y #18.
+- **Decisiones:** D-004 confirmada.
+- **Avisos:** ninguno.
