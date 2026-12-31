@@ -17,7 +17,7 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 ```text
 .
 ├── AGENTS.md, CLAUDE.md, GEMINI.md   Instrucciones para agentes de IA
-├── analysis/                         Scripts reproducibles (Python)
+├── analysis/                         Scripts reproducibles (R principal; Python equivalente)
 ├── coordinacion/                     Tablero de tareas y bitácora de traspasos
 ├── data/
 │   ├── raw/                          Datos originales de campo (NO se suben a GitHub)
@@ -40,7 +40,9 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 
 ## Instalar dependencias
 
-**Análisis (Python 3.15):**
+**Análisis (R 4.6.2):** `winget install RProject.R`. Solo usa R base.
+
+**Verificación y figura del tablero (Python 3.15):**
 
 ```powershell
 python -m venv .venv
@@ -52,7 +54,13 @@ python -m venv .venv
 ## Reproducir el análisis
 
 1. Los conteos están en `data/conteos.csv`. Cada columna de observadas debe sumar 240 (el script lo comprueba).
-2. Ejecutar:
+2. Ejecutar el análisis en **R** (no necesita paquetes extra):
+
+```powershell
+Rscript analysis\analisis_chi2.R
+```
+
+La versión en Python produce exactamente las mismas cifras y sirve de verificación cruzada:
 
 ```powershell
 .\.venv\Scripts\python analysis\analisis_chi2.py
