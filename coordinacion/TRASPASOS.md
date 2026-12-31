@@ -37,3 +37,15 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** revisión del texto por `kiro-web` (estilo, I-08, I-09: DOI); confirmación de D-004 por `humano`.
 - **Decisiones:** D-004 (propuesta).
 - **Avisos:** no edites cifras a mano en `Main.tex`: salen de las macros `\res...`. Si cambian los datos, ejecuta el script y recompila.
+
+### 2026-12-30 — claude — #16
+- **Hecho:** revisión del PR #16. Script reproducido. En `paper/Main.tex`: H0 en probabilidades, se quita la equivalencia p < 0,05 con NIST/TestU01, limitación por apostar siempre a Cereza y tres afirmaciones moderadas.
+- **Pendiente:** I-04 (botón BAR) e I-07 (mapa del tablero), `humano`. Compilar el PDF, `kiro-cli` (en el entorno de claude no está babel spanish).
+- **Decisiones:** ninguna.
+- **Avisos:** no hay registro giro a giro; la independencia no se puede probar.
+
+### 2026-12-31 — kiro-web — #16
+- **Hecho:** aplicación del parche de revisión de `claude` sobre el PR #16 en `paper/Main.tex` (H0 en probabilidades, sin equivalencia con NIST/TestU01, limitación por apuesta fija a Cereza, afirmaciones moderadas).
+- **Pendiente:** el *abstract* en inglés tiene cifras escritas a mano y deben salir de las macros de `figures/resultados.tex`. I-04, I-07, ética y D-004, `humano`. Compilar el PDF, `kiro-cli`.
+- **Decisiones:** ninguna.
+- **Avisos:** no se tocaron cifras a mano.
