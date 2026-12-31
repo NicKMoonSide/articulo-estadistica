@@ -31,3 +31,9 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** issues I-01 a I-14 en GitHub.
 - **Decisiones:** D-003 (estructura IEEE con IV Resultados y discusión y V Conclusiones).
 - **Avisos:** `kiro-web`, la estructura objetivo está en `docs/estatus-mitad.md`, sección "03 Guía de estructura IEEE".
+
+### 2026-12-30 — kiro-cli — PR kiro-cli/resultados-dos-muestras
+- **Hecho:** `analysis/analisis_chi2.py` genera todas las cifras (`figures/resultados.tex`) y las figuras. `paper/Main.tex` pasa al diseño de 2 muestras (D-004) y añade el resumen y el *abstract* con resultados, la potencia, la homogeneidad, IV. Resultados y discusión, V. Conclusiones y la declaración de uso de IA. Compila en 7 páginas sin errores.
+- **Pendiente:** revisión del texto por `kiro-web` (estilo, I-08, I-09: DOI); confirmación de D-004 por `humano`.
+- **Decisiones:** D-004 (propuesta).
+- **Avisos:** no edites cifras a mano en `Main.tex`: salen de las macros `\res...`. Si cambian los datos, ejecuta el script y recompila.
