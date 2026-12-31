@@ -37,6 +37,7 @@
 }
 
 \input{../figures/resultados.tex}
+\input{../figures/tablero.tex}
 \graphicspath{{./}{../figures/}}
 
 \hyphenation{op-tical net-works semi-conduc-tor alea-to-rie-dad pe-ri-me-tra-les pro-ba-bi-li-dad es-ta-dís-ti-ca me-dian-te}
@@ -74,7 +75,7 @@ Código: 7421}
 \pagenumbering{gobble}
 
 \begin{abstract}
-Las máquinas recreativas de circuito perimetral, conocidas como máquinas de frutas, y sus simuladores digitales muestran un tablero de 24 casillas que sugiere un juego equiprobable, aunque la parada del cursor la decide un generador de números pseudoaleatorios que puede incorporar pesos ocultos. Este trabajo aplica una auditoría estadística de caja negra mediante la prueba de bondad de ajuste Chi-cuadrado de Pearson, para contrastar las frecuencias observadas con la distribución uniforme que induce el tablero, agrupado en 11 categorías ($\nu = \resGL$, $\alpha = 0{,}05$, valor crítico $\resCrit$). Se registraron 240 giros en una máquina física y 240 en un simulador; este tamaño cumple el criterio de Cochran, con una frecuencia esperada mínima de 10. En la máquina física se rechazó la uniformidad ($\chi^2 = \resChiFis$; $\resPFis$; $w = \resWFis$): BAR 50 no apareció ninguna vez y BAR 100 apareció una sola vez, frente a 10 esperadas cada una, y la casilla de giro extra salió \resDiamFis{} veces frente a 20. En el simulador no se rechazó la uniformidad ($\chi^2 = \resChiSim$; $\resPSim$). La prueba de homogeneidad confirmó que ambos sistemas difieren ($\chi^2 = \resChiHom$; $\resPHom$; V de Cramér $= \resVHom$). Los resultados indican que la máquina física no se comporta como sugiere su tablero y reduce la aparición de los premios mayores, mientras que el simulador es compatible con un sorteo uniforme.
+Las máquinas recreativas de circuito perimetral, conocidas como máquinas de frutas, y sus simuladores digitales muestran un tablero de 24 casillas que sugiere un juego equiprobable, aunque la parada del cursor la decide un generador de números pseudoaleatorios que puede incorporar pesos ocultos. Este trabajo aplica una auditoría estadística de caja negra mediante la prueba de bondad de ajuste Chi-cuadrado de Pearson, para contrastar las frecuencias observadas con la distribución uniforme que induce el tablero, agrupado en 11 categorías ($\nu = \resGL$, $\alpha = 0.05$, valor crítico $\resCrit$). Se registraron 240 giros en una máquina física y 240 en un simulador; este tamaño cumple el criterio de Cochran, con una frecuencia esperada mínima de 10. En la máquina física se rechazó la uniformidad ($\chi^2 = \resChiFis$; $\resPFis$; $w = \resWFis$): BAR 50 no apareció ninguna vez y BAR 100 apareció una sola vez, frente a 10 esperadas cada una, y la casilla de giro extra salió \resDiamFis{} veces frente a 20. En el simulador no se rechazó la uniformidad ($\chi^2 = \resChiSim$; $\resPSim$). La prueba de homogeneidad confirmó que ambos sistemas difieren ($\chi^2 = \resChiHom$; $\resPHom$; V de Cramér $= \resVHom$). Los resultados indican que la máquina física no se comporta como sugiere su tablero y reduce la aparición de los premios mayores, mientras que el simulador es compatible con un sorteo uniforme.
 \end{abstract}
 
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
@@ -167,11 +168,18 @@ P(s_i) = \frac{1}{N} = \frac{1}{24} \approx 0.04167 \quad (4.17\%), \quad \foral
 \label{fig:maquinas}
 \end{figure}
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.78\columnwidth]{tablero_numerado.jpg}
+\caption{Ilustración esquemática del tablero estudiado (no es una fotografía), con la numeración de las 24 casillas usada en el texto y la botonera de pagos. La disposición se verificó en la máquina real.}
+\label{fig:tablero}
+\end{figure}
 
-Aunque la botonera física inferior agrupa las apuestas del usuario en 9 botones principales, el modelado estadístico riguroso del circuito perimetral y de su hoja de pagos (\textit{PAR sheet}) \cite{Harrigan2009} exige particionar el espacio muestral en $k = 11$ categorías mutuamente excluyentes y colectivamente exhaustivas $F = \{F_1, F_2, \dots, F_{11}\}$:
+
+La Fig.~\ref{fig:tablero} muestra la disposición de las 24 casillas, numeradas en sentido horario desde la esquina superior izquierda, y la botonera de pagos. Aunque la botonera agrupa las apuestas en 9 botones, el modelado estadístico riguroso del circuito perimetral y de su hoja de pagos (\textit{PAR sheet}) \cite{Harrigan2009} exige particionar el espacio muestral en $k = 11$ categorías mutuamente excluyentes y colectivamente exhaustivas $F = \{F_1, F_2, \dots, F_{11}\}$:
 \begin{itemize}
     \item \textbf{Ocho categorías de figuras estándar:} Cereza ($F_1$, $c_1 = 7$), Manzana ($F_2$, $c_2 = 4$), Naranja ($F_3$, $c_3 = 2$), Coco ($F_4$, $c_4 = 2$), Campana ($F_5$, $c_5 = 2$), Sandía ($F_6$, $c_6 = 1$), Estrella ($F_7$, $c_7 = 1$) y Doble Siete 77 ($F_8$, $c_8 = 1$).
-    \item \textbf{Dos categorías independientes para el símbolo BAR ($F_9$ y $F_{10}$):} En la fila superior central del tablero existen dos casillas contiguas pero con premios diferenciados: \textbf{BAR 50} ($\times 50$) y \textbf{BAR 100} ($\times 100$). Siguiendo los principios de diseño estructural de máquinas tragamonedas documentados por Harrigan \cite{Harrigan2008, Harrigan2009}, el microcontrolador evalúa el riesgo financiero de cada multiplicador por separado dentro de su tabla de pesos internos; por ende, ambas casillas poseen oportunidades distintas de ser seleccionadas por el firmware y se modelan como categorías individuales ($c_9 = 1$ y $c_{10} = 1$).
+    \item \textbf{Dos categorías independientes para el símbolo BAR ($F_9$ y $F_{10}$):} En la fila superior central del tablero existen dos casillas contiguas pero con premios diferenciados: \textbf{BAR 50} ($\times 50$) y \textbf{BAR 100} ($\times 100$). Según los principios de diseño estructural documentados por Harrigan \cite{Harrigan2008, Harrigan2009}, cada multiplicador puede recibir un peso propio en la tabla interna del firmware; por ello, ambas casillas se modelan como categorías individuales ($c_9 = 1$ y $c_{10} = 1$).
     \item \textbf{Una categoría de evento especial ($F_{11}$):} Correspondiente a las 2 casillas laterales opuestas de Diamante / Giro Extra (\textit{Once More} o \textit{Lucky}, $c_{11} = 2$).
 \end{itemize}
 
@@ -192,12 +200,12 @@ En un sistema de apuestas comercialmente sostenible para el operador, la estruct
 
 Esta asimetría sugiere dos características de diseño del sistema:
 \begin{enumerate}
-    \item \textbf{Necesidad de ponderación en el firmware:} Si el microcontrolador empleara una distribución uniforme pura, la máquina sería financieramente deficitaria ante cualquier jugador que apueste sistemáticamente a las figuras centrales y superiores. Por tanto, el software debe implementar un vector de probabilidades internas ocultas $W = \{w_1, w_2, \dots, w_{11}\}$ tal que $w_k \ll c_k/24$ para los multiplicadores altos, forzando a que el retorno real cumpla $E_{\text{real}}[R_k] = M_k \cdot w_k < 1.00$ \cite{Harrigan2009}.
-    \item \textbf{Inducción estructural del efecto \textit{near-miss}:} En los tableros perimetrales, las casillas de premio mayor suelen estar rodeadas por figuras de bajo pago y alta frecuencia. Si el firmware aumenta el peso de parada en esas figuras, el cursor se detendría a menudo junto a un premio mayor, reproduciendo el mecanismo de \textit{high award symbol ratios} y casi acierto descrito por Reid \cite{Reid1986}, Harrigan \cite{Harrigan2008} y Dixon \textit{et al.} \cite{Dixon2013}. En este estudio se registró la categoría de cada parada, no su posición, por lo que el efecto \textit{near-miss} se plantea como motivación teórica y no se mide.
+    \item \textbf{Necesidad de ponderación en el firmware:} Si el microcontrolador empleara una distribución uniforme pura, la máquina sería financieramente deficitaria ante cualquier jugador que apueste sistemáticamente a las figuras centrales y superiores. Por tanto, cabe esperar que el software implemente un vector de probabilidades internas ocultas $W = \{w_1, w_2, \dots, w_{11}\}$ tal que $w_k \ll c_k/24$ para los multiplicadores altos, forzando a que el retorno real cumpla $E_{\text{real}}[R_k] = M_k \cdot w_k < 1.00$ \cite{Harrigan2009}.
+    \item \textbf{Inducción estructural del efecto \textit{near-miss}:} En el tablero estudiado (Fig.~\ref{fig:tablero}), \tabSiete; \tabBARa, y \tabBARb. Si el firmware aumenta el peso de parada en las figuras de bajo pago vecinas, el cursor se detendría a menudo junto a un premio mayor, reproduciendo el mecanismo de \textit{high award symbol ratios} y casi acierto descrito por Reid \cite{Reid1986}, Harrigan \cite{Harrigan2008} y Dixon \textit{et al.} \cite{Dixon2013}. En este estudio se registró la categoría de cada parada, no su posición, por lo que el efecto \textit{near-miss} se plantea como motivación teórica y no se mide.
 \end{enumerate}
 
 \subsection{Tratamiento Estadístico del Evento Compuesto (Diamante / Once More)}
-Cuando el cursor se detiene en una de las 2 casillas de Diamante (\textit{Once More}), la máquina ejecuta una subrutina estocástica secundaria (\textit{re-spin} o bono de luces) que ilumina entre 1 y 3 casillas adicionales de forma consecutiva. Desde el punto de vista de la inferencia estadística, la prueba de bondad de ajuste $\chi^2$ y los protocolos de auditoría de PRNG exigen estrictamente que las observaciones muestrales sean mutuamente independientes \cite{Cochran1952, Walpole2012, NIST2010} y que el tamaño muestral $\sum_{k=1}^{11} O_k = n$ permanezca fijo. Contabilizar los premios secundarios del bono dentro del vector principal de frecuencias introduciría probabilidades condicionales dependientes del estado previo y alteraría dinámicamente el total de eventos por cada 240 monedas jugadas \cite{Obando2019}. Por consiguiente, para preservar la ortogonalidad e independencia de los ensayos, se define como unidad de observación exclusivamente la posición de parada primaria del giro inicial en las $k = 11$ categorías del circuito.
+Cuando el cursor se detiene en una de las 2 casillas de Diamante (\textit{Once More}), la máquina ejecuta una subrutina estocástica secundaria (\textit{re-spin} o bono de luces) que ilumina entre 1 y 3 casillas adicionales de forma consecutiva. Desde el punto de vista de la inferencia estadística, la prueba de bondad de ajuste $\chi^2$ y los protocolos de auditoría de PRNG exigen estrictamente que las observaciones muestrales sean mutuamente independientes \cite{Cochran1952, Walpole2012, NIST2010} y que el tamaño muestral $\sum_{k=1}^{11} O_k = n$ permanezca fijo. Contabilizar los premios secundarios del bono dentro del vector principal de frecuencias introduciría probabilidades condicionales dependientes del estado previo y alteraría dinámicamente el total de eventos por cada 240 monedas jugadas \cite{Obando2019}. Por consiguiente, para no introducir dependencias entre ensayos, se define como unidad de observación exclusivamente la posición de parada primaria del giro inicial en las $k = 11$ categorías del circuito.
 
 \subsection{Prueba de Bondad de Ajuste Chi-Cuadrado ($\chi^2$) e Hipótesis}
 Siguiendo la metodología de verificación empírica de generadores pseudoaleatorios \cite{LEcuyer2007, NIST2010} y la teoría clásica de bondad de ajuste \cite{Cochran1952, Walpole2012, Obando2019}, para un total de $n$ giros independientes ejecutados en un escenario experimental, la frecuencia teórica esperada $E_k$ de cada categoría $F_k$ bajo la hipótesis de uniformidad se define como:
@@ -229,7 +237,7 @@ Adoptando un nivel de significancia estándar en auditoría de ingeniería de $\
 \chi^2_{\text{crítico}} = \chi^2_{0.05, 10} = 18.307.
 \label{eq:valor_critico}
 \end{equation}
-Si el estadístico muestral calculado cumple $\chi^2_{\text{calc}} > 18.307$ (equivalente a $p < 0{,}05$), se rechazará la hipótesis nula $H_0$: las paradas no siguen la distribución uniforme del tablero. El rechazo no identifica por sí solo la causa; los residuos estandarizados indican qué categorías se desvían y en qué sentido.
+Si el estadístico muestral calculado cumple $\chi^2_{\text{calc}} > 18.307$ (equivalente a $p < 0.05$), se rechazará la hipótesis nula $H_0$: las paradas no siguen la distribución uniforme del tablero. El rechazo no identifica por sí solo la causa; los residuos estandarizados indican qué categorías se desvían y en qué sentido.
 
 \section{Metodología y Diseño Experimental}
 
@@ -242,9 +250,9 @@ n_{\min} \cdot \left(\frac{1}{24}\right) \ge 5 \implies n_{\min} \ge 120 \text{ 
 \label{eq:cochran_min}
 \end{equation}
 
-Con el propósito de duplicar el margen de seguridad estadística y obtener frecuencias esperadas enteras que eliminen errores de redondeo de punto flotante, se fija un tamaño muestral operativo de $n = 240$ giros por cada serie experimental. De este modo, las categorías de 1 sola casilla alcanzan una frecuencia esperada exacta de $E_k = 240 \cdot (1/24) = 10$ apariciones, superando holgadamente el umbral de Cochran. No se empleó la fórmula de tamaño de muestra para estimar una proporción ($n \approx 384$ con $Z = 1{,}96$, $p = 0{,}5$ y $e = 0{,}05$), porque el objetivo no es estimar una proporción con un margen de error, sino contrastar la distribución completa de las 11 categorías.
+Con el propósito de duplicar el margen de seguridad estadística y obtener frecuencias esperadas enteras que eliminen errores de redondeo de punto flotante, se fija un tamaño muestral operativo de $n = 240$ giros por cada serie experimental. De este modo, las categorías de 1 sola casilla alcanzan una frecuencia esperada exacta de $E_k = 240 \cdot (1/24) = 10$ apariciones, superando holgadamente el umbral de Cochran. No se empleó la fórmula de tamaño de muestra para estimar una proporción ($n \approx 384$ con $Z = 1.96$, $p = 0.5$ y $e = 0.05$), porque el objetivo no es estimar una proporción con un margen de error, sino contrastar la distribución completa de las 11 categorías.
 
-Además del criterio de Cochran, se calculó la potencia de la prueba con la distribución Chi-cuadrado no central ($\lambda = n w^2$, $\nu = 10$, $\alpha = 0{,}05$). Con $n = 240$, la potencia es $\resPotPeq$ para un efecto pequeño ($w = 0{,}1$), $\resPotMed$ para un efecto mediano ($w = 0{,}3$) y $\resPotGra$ para un efecto grande ($w = 0{,}5$). El diseño detecta con alta probabilidad desviaciones medianas, como las que produciría una reducción deliberada de los premios mayores, pero no desviaciones pequeñas.
+Además del criterio de Cochran, se calculó la potencia de la prueba con la distribución Chi-cuadrado no central ($\lambda = n w^2$, $\nu = 10$, $\alpha = 0.05$). Con $n = 240$, la potencia es $\resPotPeq$ para un efecto pequeño ($w = 0.1$), $\resPotMed$ para un efecto mediano ($w = 0.3$) y $\resPotGra$ para un efecto grande ($w = 0.5$). El diseño detecta con alta probabilidad desviaciones medianas, como las que produciría una reducción deliberada de los premios mayores, pero no desviaciones pequeñas.
 
 \subsection{Protocolo de Muestreo}
 La recolección se estructuró en dos muestras independientes de $n = 240$ giros cada una ($N_{\text{total}} = 480$):
@@ -262,7 +270,7 @@ En Ecuador, el funcionamiento de negocios de juegos de azar está prohibido desd
 \section{Resultados y Discusión}
 
 \begin{table*}[!t]
-\caption{Frecuencias observadas y residuos estandarizados por categoría ($n = 240$ giros por muestra)}
+\caption{Frecuencias Observadas y Residuos Estandarizados por Categoría ($n = 240$ Giros por Muestra)}
 \begin{center}
 \begin{tabular}{clcccccc}
 \toprule
@@ -291,19 +299,19 @@ En Ecuador, el funcionamiento de negocios de juegos de azar está prohibido desd
 \label{fig:residuos}
 \end{figure}
 
-\subsection{Bondad de ajuste}
+\subsection{Bondad de Ajuste}
 La Tabla~\ref{tab:resultados} y la Fig.~\ref{fig:observado} resumen los conteos. En la máquina física, el estadístico fue $\chi^2 = \resChiFis$ ($\nu = \resGL$, $\resPFis$), muy por encima del valor crítico $\resCrit$, por lo que se rechaza $H_0$. El tamaño del efecto es grande ($w = \resWFis$). En el simulador se obtuvo $\chi^2 = \resChiSim$ ($\resPSim$, $w = \resWSim$), por lo que no se rechaza la uniformidad.
 
-Los residuos (Fig.~\ref{fig:residuos}) muestran dónde se concentra la desviación de la máquina física. BAR 50 no apareció en 240 giros y BAR 100 apareció una vez, frente a 10 esperadas cada una ($r_k = -3{,}16$ y $-2{,}85$). Diamante salió \resDiamFis{} veces frente a 20 ($r_k = -2{,}68$). Ese faltante aparece sobre todo en Manzana ($\times 5$) y Naranja ($\times 10$), que superaron lo esperado ($r_k = +2{,}69$ y $+2{,}46$). En el simulador, la única desviación notable fue un exceso de Diamante (\resDiamSim{} frente a 20, $r_k = +2{,}24$).
+Los residuos (Fig.~\ref{fig:residuos}) muestran dónde se concentra la desviación de la máquina física. De las 10 apariciones esperadas para cada uno, BAR 50 registró \resOFisBARa{} y BAR 100, \resOFisBARb{} ($r_k = \resRFisBARa$ y $\resRFisBARb$). Diamante salió \resOFisDiam{} veces frente a 20 ($r_k = \resRFisDiam$). Ese faltante aparece sobre todo en Manzana ($\times 5$) y Naranja ($\times 10$), que superaron lo esperado ($r_k = \resRFisManzana$ y $\resRFisNaranja$). En el simulador, la única desviación notable fue un exceso de Diamante (\resOSimDiam{} frente a 20, $r_k = \resRSimDiam$).
 
-\subsection{Comparación entre sistemas}
-La prueba de homogeneidad confirmó que ambos sistemas no comparten la misma distribución ($\chi^2 = \resChiHom$, $\nu = \resGLHom$, $\resPHom$, V de Cramér $= \resVHom$). \resNmenorCincoHom{} de las \resCeldasHom{} frecuencias esperadas fueron menores que 5 (mínima $\resEminHom$), dentro del límite de no más del 20~\% de celdas por debajo de 5 y ninguna por debajo de 1 \cite{Cochran1954}.
+\subsection{Comparación entre Sistemas}
+La prueba de homogeneidad confirmó que ambos sistemas no comparten la misma distribución ($\chi^2 = \resChiHom$, $\nu = \resGLHom$, $\resPHom$, V de Cramér $= \resVHom$). \resNmenorCincoHom{} de las \resCeldasHom{} frecuencias esperadas fueron menores que 5 (mínima $\resEminHom$), dentro del límite de no más del 20\% de celdas por debajo de 5 y ninguna por debajo de 1 \cite{Cochran1954}.
 
-\subsection{Giro extra (Diamante)}
+\subsection{Giro Extra (Diamante)}
 En la máquina física, los \resBonosFis{} bonos iluminaron \resFrutasFis{} frutas (media de $\resMediaBonoFis$ por bono). En el simulador, los \resBonosSim{} bonos iluminaron \resFrutasSim{} frutas (media de $\resMediaBonoSim$), y \resPerdidasSim{} de esas paradas volvieron a caer en Diamante sin otorgar premio. La máquina física no solo concede menos giros extra, sino que cada giro extra rinde menos.
 
 \subsection{Discusión}
-El patrón de la máquina física coincide con lo que anticipa el análisis de retorno esperado de la Sección~II: bajo uniformidad, BAR 50 y BAR 100 devolverían el 208~\% y el 417~\% de lo apostado, y son justamente las categorías que casi no aparecen. Esto es compatible con un mapeo virtual ponderado como el descrito por Harrigan y Dixon \cite{Harrigan2009}, en el que las casillas de premio mayor tienen menos paradas virtuales que su representación visual. Sin embargo, la prueba no demuestra ese mecanismo: solo establece que las paradas no son uniformes. Además, no todos los premios altos se reducen: 77 ($\times 40$) y Campana ($\times 20$) aparecieron algo más de lo esperado, de modo que la ponderación, si existe, no es una regla simple de ``menos frecuencia a mayor pago''.
+El patrón de la máquina física coincide con lo que anticipa el análisis de retorno esperado de la Sección~II: bajo uniformidad, BAR 50 y BAR 100 devolverían el 208\% y el 417\% de lo apostado, y son justamente las categorías que casi no aparecen. Esto es compatible con un mapeo virtual ponderado como el descrito por Harrigan y Dixon \cite{Harrigan2009}, en el que las casillas de premio mayor tienen menos paradas virtuales que su representación visual. Sin embargo, la prueba no demuestra ese mecanismo: solo establece que las paradas no son uniformes. Además, no todos los premios altos se reducen: 77 ($\times 40$) y Campana ($\times 20$) aparecieron algo más de lo esperado, de modo que la ponderación, si existe, no es una regla simple de ``menos frecuencia a mayor pago''. Las figuras vecinas de los BAR, Campana y Manzana, aparecieron más de lo esperado, pero ambas ocupan también otras casillas del tablero; sin registrar la posición de cada parada no es posible atribuir ese exceso a la vecindad.
 
 El simulador, en cambio, es compatible con un generador uniforme, lo que concuerda con el uso de generadores equidistribuidos en software recreativo \cite{Matsumoto1998} y con la ausencia de un incentivo económico para ponderar. Su exceso de Diamante merece una muestra mayor antes de interpretarse.
 

@@ -68,3 +68,10 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Pendiente:** `humano`: #5, #6, #8, #14, #13; fusionar #16 y #18.
 - **Decisiones:** D-004 confirmada.
 - **Avisos:** ninguno.
+
+### 2026-12-31 — kiro-cli — #20, cierre del artículo
+- **Hecho:** fusionados #18 → #16 → `main`; #21 cerrado sin fusionar. #20: `data/mapa_tablero.csv` (mapa verificado por el humano), `analysis/esquema_tablero.py` (comprueba que el mapa coincide con c_k, genera la Fig. 2 numerada sobre la ilustración y las macros de vecindad), *near-miss* con los vecinos reales. Coherencia: cifras del texto desde macros, títulos y subtítulos con el mismo formato, afirmaciones de II-A y II-B en condicional. PDF final en `docs/entregas/articulo-final.pdf` (7 páginas, 0 errores, 18 referencias).
+- **Pendiente:** #13 (diapositivas y guion). Año de la tesis de Aguirre.
+- **Decisiones:** ninguna nueva.
+- **Avisos:** babel `spanish` muestra coma decimal en modo matemático aunque el fuente use punto; el *abstract* en inglés (otherlanguage) mantiene el punto.
+
