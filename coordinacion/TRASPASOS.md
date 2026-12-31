@@ -56,3 +56,9 @@ Al cerrar cada sesión, el agente añade una entrada **al final** de este archiv
 - **Decisiones:** ninguna nueva.
 - **Avisos:** el PR de esta rama apunta a `kiro-cli/resultados-dos-muestras`; hay que fusionar primero ese (o el #16 arrastra este cambio si se fusiona antes en su rama).
 
+### 2026-12-31 — kiro-cli — #4, #5, #6, #7, #8, #9, #13, #14
+- **Hecho:** D-005 (sin rachas). En `Main.tex`: motivo de no usar n = 384 (#4), retorno del botón BAR (#5), app sin "equivalente" ni pagos ×500/×1000 (#6), independencia como supuesto no verificado (#7), *near-miss* como motivación teórica (#8), subsección de ética y contexto legal con el Decreto Ejecutivo 873 (#14). `xurl` para cortar URL largas. 7 páginas, 0 errores, 18 referencias.
+- **Pendiente:** diapositivas y guion (#13), más adelante. Año de la tesis de Aguirre (`[VERIFICAR]` en el `.bib`).
+- **Decisiones:** D-004 aceptada, D-005.
+- **Avisos:** #9 queda resuelto por D-004: el texto ya no menciona horarios ni la tolva.
+

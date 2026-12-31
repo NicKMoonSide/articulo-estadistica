@@ -16,6 +16,7 @@
 \IfFileExists{algorithmic.sty}{\usepackage{algorithmic}}{}
 \usepackage{fancyhdr}
 \usepackage{url}
+\usepackage{xurl} % permite cortar URL largas en cualquier carácter
 \renewcommand{\ttdefault}{lmtt}
 
 \makeatletter
@@ -162,7 +163,7 @@ P(s_i) = \frac{1}{N} = \frac{1}{24} \approx 0.04167 \quad (4.17\%), \quad \foral
 \subfigure[Aplicación simuladora digital]{
     \includegraphics[width=\subfigwidth,height=4.8cm,keepaspectratio]{PICTURE/simulador_app.jpg}
 }
-\caption{Sistemas bajo estudio: (a) Máquina recreativa física de circuito perimetral de 24 casillas con diferenciación BAR 50 y BAR 100; (b) Interfaz del simulador digital equivalente.}
+\caption{Sistemas bajo estudio: (a) Máquina recreativa física de circuito perimetral de 24 casillas con diferenciación BAR 50 y BAR 100; (b) Aplicación simuladora que reproduce el mismo tablero de 24 casillas.}
 \label{fig:maquinas}
 \end{figure}
 
@@ -170,7 +171,7 @@ P(s_i) = \frac{1}{N} = \frac{1}{24} \approx 0.04167 \quad (4.17\%), \quad \foral
 Aunque la botonera física inferior agrupa las apuestas del usuario en 9 botones principales, el modelado estadístico riguroso del circuito perimetral y de su hoja de pagos (\textit{PAR sheet}) \cite{Harrigan2009} exige particionar el espacio muestral en $k = 11$ categorías mutuamente excluyentes y colectivamente exhaustivas $F = \{F_1, F_2, \dots, F_{11}\}$:
 \begin{itemize}
     \item \textbf{Ocho categorías de figuras estándar:} Cereza ($F_1$, $c_1 = 7$), Manzana ($F_2$, $c_2 = 4$), Naranja ($F_3$, $c_3 = 2$), Coco ($F_4$, $c_4 = 2$), Campana ($F_5$, $c_5 = 2$), Sandía ($F_6$, $c_6 = 1$), Estrella ($F_7$, $c_7 = 1$) y Doble Siete 77 ($F_8$, $c_8 = 1$).
-    \item \textbf{Dos categorías independientes para el símbolo BAR ($F_9$ y $F_{10}$):} En la fila superior central del tablero existen dos casillas contiguas pero con premios diferenciados: \textbf{BAR 50} ($\times 50$ créditos en placa física, o $\times 500$ en variantes de simulador) y \textbf{BAR 100} ($\times 100$ créditos en placa física, o $\times 1000$ en simulador). Siguiendo los principios de diseño estructural de máquinas tragamonedas documentados por Harrigan \cite{Harrigan2008, Harrigan2009}, el microcontrolador evalúa el riesgo financiero de cada multiplicador por separado dentro de su tabla de pesos internos; por ende, ambas casillas poseen oportunidades distintas de ser seleccionadas por el firmware y se modelan como categorías individuales ($c_9 = 1$ y $c_{10} = 1$).
+    \item \textbf{Dos categorías independientes para el símbolo BAR ($F_9$ y $F_{10}$):} En la fila superior central del tablero existen dos casillas contiguas pero con premios diferenciados: \textbf{BAR 50} ($\times 50$) y \textbf{BAR 100} ($\times 100$). Siguiendo los principios de diseño estructural de máquinas tragamonedas documentados por Harrigan \cite{Harrigan2008, Harrigan2009}, el microcontrolador evalúa el riesgo financiero de cada multiplicador por separado dentro de su tabla de pesos internos; por ende, ambas casillas poseen oportunidades distintas de ser seleccionadas por el firmware y se modelan como categorías individuales ($c_9 = 1$ y $c_{10} = 1$).
     \item \textbf{Una categoría de evento especial ($F_{11}$):} Correspondiente a las 2 casillas laterales opuestas de Diamante / Giro Extra (\textit{Once More} o \textit{Lucky}, $c_{11} = 2$).
 \end{itemize}
 
@@ -187,12 +188,12 @@ E[R_k] = M_k \cdot P(F_k) = M_k \cdot \left(\frac{c_k}{24}\right).
 \label{eq:retorno_esperado}
 \end{equation}
 
-En un sistema de apuestas comercialmente sostenible para el operador, la estructura de pagos debe satisfacer que $E[R_k] < 1.00$ ($\text{RTP} < 100\%$) \cite{Turner2004, Harrigan2009}. Sin embargo, al evaluar los multiplicadores reales del tablero físico (Tabla~\ref{tab:parametrizacion}), se comprueba que mientras las frutas de alta frecuencia mantienen un retorno favorable a la casa —Cereza ($E[R_1] = 0.5833$), Manzana ($E[R_2] = 0.8333$), Naranja ($E[R_3] = 0.8333$) y Sandía ($E[R_6] = 0.8333$)—, existen seis categorías donde la esperanza matemática bajo uniformidad supera la unidad: Coco ($M_4 = 15, c_4 = 2 \implies E[R_4] = 1.25$), Campana ($M_5 = 20, c_5 = 2 \implies E[R_5] = 1.67$), Estrella ($M_7 = 30, c_7 = 1 \implies E[R_7] = 1.25$), Doble Siete 77 ($M_8 = 40, c_8 = 1 \implies E[R_8] = 1.67$), BAR 50 ($M_9 = 50, c_9 = 1 \implies E[R_9] = 2.08$) y BAR 100 ($M_{10} = 100, c_{10} = 1 \implies E[R_{10}] = 4.17$).
+En un sistema de apuestas comercialmente sostenible para el operador, la estructura de pagos debe satisfacer que $E[R_k] < 1.00$ ($\text{RTP} < 100\%$) \cite{Turner2004, Harrigan2009}. Sin embargo, al evaluar los multiplicadores reales del tablero físico (Tabla~\ref{tab:parametrizacion}), se comprueba que mientras las frutas de alta frecuencia mantienen un retorno favorable a la casa —Cereza ($E[R_1] = 0.5833$), Manzana ($E[R_2] = 0.8333$), Naranja ($E[R_3] = 0.8333$) y Sandía ($E[R_6] = 0.8333$)—, existen seis categorías donde la esperanza matemática bajo uniformidad supera la unidad: Coco ($M_4 = 15, c_4 = 2 \implies E[R_4] = 1.25$), Campana ($M_5 = 20, c_5 = 2 \implies E[R_5] = 1.67$), Estrella ($M_7 = 30, c_7 = 1 \implies E[R_7] = 1.25$), Doble Siete 77 ($M_8 = 40, c_8 = 1 \implies E[R_8] = 1.67$), BAR 50 ($M_9 = 50, c_9 = 1 \implies E[R_9] = 2.08$) y BAR 100 ($M_{10} = 100, c_{10} = 1 \implies E[R_{10}] = 4.17$). Como la botonera agrupa ambas casillas en un solo botón BAR, la apuesta real del jugador a ese botón tendría bajo uniformidad un retorno todavía mayor, $(50 + 100)/24 = 6.25$. La separación en dos categorías se mantiene porque la prueba estadística evalúa la frecuencia de cada casilla, no el retorno de cada botón.
 
 Esta asimetría sugiere dos características de diseño del sistema:
 \begin{enumerate}
     \item \textbf{Necesidad de ponderación en el firmware:} Si el microcontrolador empleara una distribución uniforme pura, la máquina sería financieramente deficitaria ante cualquier jugador que apueste sistemáticamente a las figuras centrales y superiores. Por tanto, el software debe implementar un vector de probabilidades internas ocultas $W = \{w_1, w_2, \dots, w_{11}\}$ tal que $w_k \ll c_k/24$ para los multiplicadores altos, forzando a que el retorno real cumpla $E_{\text{real}}[R_k] = M_k \cdot w_k < 1.00$ \cite{Harrigan2009}.
-    \item \textbf{Inducción estructural del efecto \textit{near-miss}:} En el circuito físico de 24 casillas (Fig.~\ref{fig:maquinas}a), las casillas unitarias de máximo valor (BAR 50, BAR 100 y 77) se encuentran flanqueadas de forma contigua por casillas de Cereza ($\times 2$) y Manzana ($\times 5$). Al incrementar algorítmicamente el peso de parada en Cereza y Manzana, el cursor luminoso se detiene con elevada frecuencia a tan solo un paso de distancia de los premios mayores, reproduciendo en el tablero perimetral el mecanismo de \textit{high award symbol ratios} y casi acierto descrito por Reid \cite{Reid1986}, Harrigan \cite{Harrigan2008} y Dixon \textit{et al.} \cite{Dixon2013}.
+    \item \textbf{Inducción estructural del efecto \textit{near-miss}:} En los tableros perimetrales, las casillas de premio mayor suelen estar rodeadas por figuras de bajo pago y alta frecuencia. Si el firmware aumenta el peso de parada en esas figuras, el cursor se detendría a menudo junto a un premio mayor, reproduciendo el mecanismo de \textit{high award symbol ratios} y casi acierto descrito por Reid \cite{Reid1986}, Harrigan \cite{Harrigan2008} y Dixon \textit{et al.} \cite{Dixon2013}. En este estudio se registró la categoría de cada parada, no su posición, por lo que el efecto \textit{near-miss} se plantea como motivación teórica y no se mide.
 \end{enumerate}
 
 \subsection{Tratamiento Estadístico del Evento Compuesto (Diamante / Once More)}
@@ -241,7 +242,7 @@ n_{\min} \cdot \left(\frac{1}{24}\right) \ge 5 \implies n_{\min} \ge 120 \text{ 
 \label{eq:cochran_min}
 \end{equation}
 
-Con el propósito de duplicar el margen de seguridad estadística y obtener frecuencias esperadas enteras que eliminen errores de redondeo de punto flotante, se fija un tamaño muestral operativo de $n = 240$ giros por cada serie experimental. De este modo, las categorías de 1 sola casilla alcanzan una frecuencia esperada exacta de $E_k = 240 \cdot (1/24) = 10$ apariciones, superando holgadamente el umbral de Cochran.
+Con el propósito de duplicar el margen de seguridad estadística y obtener frecuencias esperadas enteras que eliminen errores de redondeo de punto flotante, se fija un tamaño muestral operativo de $n = 240$ giros por cada serie experimental. De este modo, las categorías de 1 sola casilla alcanzan una frecuencia esperada exacta de $E_k = 240 \cdot (1/24) = 10$ apariciones, superando holgadamente el umbral de Cochran. No se empleó la fórmula de tamaño de muestra para estimar una proporción ($n \approx 384$ con $Z = 1{,}96$, $p = 0{,}5$ y $e = 0{,}05$), porque el objetivo no es estimar una proporción con un margen de error, sino contrastar la distribución completa de las 11 categorías.
 
 Además del criterio de Cochran, se calculó la potencia de la prueba con la distribución Chi-cuadrado no central ($\lambda = n w^2$, $\nu = 10$, $\alpha = 0{,}05$). Con $n = 240$, la potencia es $\resPotPeq$ para un efecto pequeño ($w = 0{,}1$), $\resPotMed$ para un efecto mediano ($w = 0{,}3$) y $\resPotGra$ para un efecto grande ($w = 0{,}5$). El diseño detecta con alta probabilidad desviaciones medianas, como las que produciría una reducción deliberada de los premios mayores, pero no desviaciones pequeñas.
 
@@ -251,9 +252,12 @@ La recolección se estructuró en dos muestras independientes de $n = 240$ giros
     \item \textbf{Máquina física ($M_F$):} 240 giros registrados en una máquina tragamonedas perimetral de 24 casillas (Fig.~\ref{fig:maquinas}a), apostando siempre a la misma figura (Cereza).
     \item \textbf{Simulador ($M_S$):} 240 giros registrados en una aplicación que reproduce el mismo tablero de 24 casillas (Fig.~\ref{fig:maquinas}b).
 \end{enumerate}
-En cada giro se anotó la categoría de la parada primaria. Cuando la parada fue Diamante, se anotaron por separado las frutas iluminadas por el giro extra (de una a tres), incluidas las veces en que el bono volvió a detenerse en Diamante, que no otorgan premio. Estas frutas no se suman al conteo principal, para conservar $n$ fijo y la independencia de los ensayos. Los conteos y el código del análisis (Python 3.15, \texttt{pandas}, \texttt{SciPy} y \texttt{matplotlib}) están disponibles en el repositorio del proyecto.
+En cada giro se anotó la categoría de la parada primaria. Cuando la parada fue Diamante, se anotaron por separado las frutas iluminadas por el giro extra (de una a tres), incluidas las veces en que el bono volvió a detenerse en Diamante, que no otorgan premio. Estas frutas no se suman al conteo principal, para conservar $n$ fijo. Se registraron los conteos acumulados por categoría y no la secuencia de giros, por lo que el análisis se centra en la distribución de probabilidad de las paradas y la independencia entre giros se asume sin verificarla. Los conteos y el código del análisis (Python 3.15, \texttt{pandas}, \texttt{SciPy} y \texttt{matplotlib}) están disponibles en el repositorio del proyecto.
 
 Además de las dos pruebas de bondad de ajuste, se aplicó una prueba Chi-cuadrado de homogeneidad sobre la tabla de contingencia $2 \times 11$ ($\nu = (2-1)(11-1) = \resGLHom$, valor crítico $\resCritHom$), que contrasta si ambos sistemas comparten la misma distribución. El tamaño del efecto se informa con $w = \sqrt{\chi^2/n}$ para el ajuste y con la V de Cramér para la homogeneidad, y la contribución de cada categoría con el residuo estandarizado $r_k = (O_k - E_k)/\sqrt{E_k}$, donde $|r_k| > 2$ señala una desviación notable.
+
+\subsection{Consideraciones Éticas y Contexto Legal}
+En Ecuador, el funcionamiento de negocios de juegos de azar está prohibido desde 2011 mediante el Decreto Ejecutivo 873 \cite{MinGob873}. El estudio se limitó a observar el comportamiento de una máquina recreativa y no evalúa ni promueve su uso. No se identifica el establecimiento ni a ninguna persona, y no se registraron datos personales. La literatura vincula los casi aciertos y las características estructurales de estas máquinas con el juego problemático \cite{Griffiths1993, Dixon2013}, lo que refuerza el interés público de auditar su aleatoriedad.
 
 \section{Resultados y Discusión}
 
@@ -304,7 +308,7 @@ El patrón de la máquina física coincide con lo que anticipa el análisis de r
 El simulador, en cambio, es compatible con un generador uniforme, lo que concuerda con el uso de generadores equidistribuidos en software recreativo \cite{Matsumoto1998} y con la ausencia de un incentivo económico para ponderar. Su exceso de Diamante merece una muestra mayor antes de interpretarse.
 
 \subsection{Limitaciones}
-Se estudió una sola máquina física y una sola aplicación, por lo que los resultados no se generalizan a otros modelos. En la máquina física se apostó siempre a Cereza; si el firmware decide la parada según la apuesta, la distribución observada corresponde solo a esa condición. El registro fue manual, con posible error del observador. La prueba supone que los giros son independientes; si el firmware ajusta los pagos según el historial de jugadas, ese supuesto no se cumple, y su verificación requiere registrar la secuencia completa de giros. Por último, la potencia para efectos pequeños es baja ($\resPotPeq$), de modo que el no rechazo en el simulador no descarta desviaciones leves.
+Se estudió una sola máquina física y una sola aplicación, por lo que los resultados no se generalizan a otros modelos. En la máquina física se apostó siempre a Cereza; si el firmware decide la parada según la apuesta, la distribución observada corresponde solo a esa condición. El registro fue manual, con posible error del observador. La prueba Chi-cuadrado supone que los giros son independientes. Ese supuesto no se pudo verificar, porque solo se registraron conteos acumulados. Si el firmware ajusta las paradas según los resultados previos, como suelen hacer los sistemas que controlan el retorno al jugador \cite{Turner2004}, los giros no serían independientes y el valor p sería solo aproximado. Comprobarlo exigiría registrar la secuencia completa de giros. Por último, la potencia para efectos pequeños es baja ($\resPotPeq$), de modo que el no rechazo en el simulador no descarta desviaciones leves.
 
 \section{Conclusiones}
 \begin{enumerate}

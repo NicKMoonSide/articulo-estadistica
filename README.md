@@ -22,8 +22,7 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 ├── data/
 │   ├── raw/                          Datos originales de campo (NO se suben a GitHub)
 │   ├── processed/                    Datos limpios generados por scripts
-│   ├── conteos.csv                   Conteos de campo (240 físicos y 240 simulados)
-│   └── plantilla_registro_giros.csv  Plantilla para el registro giro a giro
+│   └── conteos.csv                   Conteos de campo (240 físicos y 240 simulados)
 ├── docs/
 │   ├── PROTOCOLO.md                  Protocolo de colaboración entre agentes
 │   ├── DECISIONES.md                 Registro de decisiones metodológicas
@@ -60,12 +59,6 @@ python -m venv .venv
 
 El script calcula la bondad de ajuste de cada sistema, la homogeneidad, los residuos, la potencia y el bono del Diamante. Escribe `figures/resultados.tex` (las cifras que usa `Main.tex` como macros `\res...`) y las figuras en PDF. Después se recompila el PDF.
 
-3. Independencia de giros (necesita `data/giros.csv`, una fila por giro, con el formato de `data/plantilla_registro_giros.csv`):
-
-```powershell
-.\.venv\Scripts\python analysis\independencia.py
-.\.venv\Scripts\python analysis\test_independencia.py   # validación con datos simulados
-```
 
 ## Compilar el PDF
 
