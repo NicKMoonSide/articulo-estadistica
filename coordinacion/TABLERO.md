@@ -10,9 +10,5 @@ Foto del trabajo en curso. Cada agente actualiza su fila dentro de su propio PR.
 
 ## Próximos pasos acordados
 
-Orden y detalle en `docs/estatus-mitad.md` (sección "17 Hoja de ruta al 100").
-
-1. Preparar el trabajo de campo: mapa del tablero (1-24), pagos reales, identificar la app, protocolo de registro giro a giro, ética. (`humano`)
-2. Nuevo script de análisis: homogeneidad, potencia, independencia, residuos y figuras, probado con datos simulados. (`kiro-cli`)
-3. Correcciones de texto en `paper/Main.tex`: I-01, I-03, I-08, I-09, I-10, I-14. (`kiro-web`)
-4. Recolección de los 720 giros. (`humano` y equipo)
+1. Diapositivas y guion de la exposición (#13). (`humano`, más adelante)
+2. Opcional para subir la nota: 2 o 3 referencias recientes (2018 o posteriores), identificar la app y verificar el año de la tesis de Aguirre.

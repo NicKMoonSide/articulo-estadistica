@@ -36,12 +36,12 @@ crit = chi2.ppf(1 - ALPHA, gl)
 
 
 def coma(x, d=2):
-    """Número con coma decimal (estilo del artículo)."""
-    return f"{x:.{d}f}".replace(".", "{,}")
+    """Número con punto decimal, como el resto del artículo (nombre conservado por compatibilidad)."""
+    return f"{x:.{d}f}"
 
 
 def pval(p):
-    return r"p < 0{,}001" if p < 0.001 else f"p = {coma(p)}"
+    return r"p < 0.001" if p < 0.001 else f"p = {coma(p)}"
 
 
 res = {}
@@ -80,6 +80,12 @@ m = {
     "BonosSim": f"{bS:g}", "FrutasSim": str(fS), "MediaBonoSim": coma(fS / bS), "PerdidasSim": str(pS),
     "DiamFis": str(fis[-1]), "DiamSim": str(sim[-1]),
 }
+CLAVE = ["Cereza", "Manzana", "Naranja", "Coco", "Campana", "Sandia", "Estrella", "Siete", "BARa", "BARb", "Diam"]
+for i, k_ in enumerate(CLAVE):
+    m[f"OFis{k_}"] = str(fis[i])
+    m[f"OSim{k_}"] = str(sim[i])
+    m[f"RFis{k_}"] = f"{res['Fis']['r'][i]:+.2f}"
+    m[f"RSim{k_}"] = f"{res['Sim']['r'][i]:+.2f}"
 lineas = ["% Generado por analysis/analisis_chi2.py. No editar a mano."]
 lineas += [f"\\newcommand{{\\res{k_}}}{{{v}}}" for k_, v in m.items()]
 
@@ -93,7 +99,7 @@ lineas += [f"\\newcommand{{\\resEn{k_}}}{{{v}}}" for k_, v in m_en.items()]
 filas = []
 for i, nombre in enumerate(cat):
     rf, rs = res["Fis"]["r"][i], res["Sim"]["r"][i]
-    f = lambda r: (r"$\mathbf{" + f"{r:+.2f}".replace(".", "{,}") + "}$") if abs(r) > 2 else "$" + f"{r:+.2f}".replace(".", "{,}") + "$"
+    f = lambda r: (r"$\mathbf{" + f"{r:+.2f}" + "}$") if abs(r) > 2 else "$" + f"{r:+.2f}" + "$"
     filas.append(f"{i+1} & {nombre} & {c[i]} & {E[i]:.0f} & {fis[i]} & {f(rf)} & {sim[i]} & {f(rs)} \\\\")
 (FIG / "tabla_resultados.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
 # Las filas también como macro: \input dentro de tabular rompe \midrule

@@ -8,7 +8,7 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 
 **Autores:** Melanie Miranda, Fredy Cárdenas, Jaqueline Veloz.
 
-**Estado:** avance del 50 % entregado (`docs/entregas/avance-50.pdf`). El diagnóstico completo está en [`docs/estatus-mitad.md`](docs/estatus-mitad.md).
+**Estado:** artículo completo (7 páginas, 18 referencias), en `docs/entregas/articulo-final.pdf`. Avance del 50 % en `docs/entregas/avance-50.pdf`. Evaluación con la rúbrica: 81/100 (ver `docs/estatus-mitad.md`).
 
 > Si eres un agente de IA, lee primero [`AGENTS.md`](AGENTS.md) y [`docs/PROTOCOLO.md`](docs/PROTOCOLO.md).
 
@@ -22,7 +22,8 @@ Artículo de investigación formativa de la materia de Estadística, carrera de 
 ├── data/
 │   ├── raw/                          Datos originales de campo (NO se suben a GitHub)
 │   ├── processed/                    Datos limpios generados por scripts
-│   └── conteos.csv                   Conteos de campo (240 físicos y 240 simulados)
+│   ├── conteos.csv                   Conteos de campo (240 físicos y 240 simulados)
+│   └── mapa_tablero.csv              Mapa verificado de las 24 casillas
 ├── docs/
 │   ├── PROTOCOLO.md                  Protocolo de colaboración entre agentes
 │   ├── DECISIONES.md                 Registro de decisiones metodológicas
@@ -57,7 +58,9 @@ python -m venv .venv
 .\.venv\Scripts\python analysis\analisis_chi2.py
 ```
 
-El script calcula la bondad de ajuste de cada sistema, la homogeneidad, los residuos, la potencia y el bono del Diamante. Escribe `figures/resultados.tex` (las cifras que usa `Main.tex` como macros `\res...`) y las figuras en PDF. Después se recompila el PDF.
+Para la figura del tablero y la comprobación del mapa: `.\.venv\Scripts\python analysis\esquema_tablero.py`.
+
+El script principal calcula la bondad de ajuste de cada sistema, la homogeneidad, los residuos, la potencia y el bono del Diamante. Escribe `figures/resultados.tex` (las cifras que usa `Main.tex` como macros `\res...`) y las figuras en PDF. Después se recompila el PDF.
 
 
 ## Compilar el PDF
